@@ -44,7 +44,7 @@ These are local discovery locations from the official documentation. Cloud sessi
 may not have access to local folders. Sources: [Codex](https://learn.chatgpt.com/docs/build-skills),
 [Claude Code](https://code.claude.com/docs/en/skills).
 
-Choose the skill folders needed for your task from the **14 available skills** and copy them into
+Choose the skill folders needed for your task from the **19 available skills** and copy them into
 your chosen directory, keeping them as siblings so their relative references work:
 
 ```text
