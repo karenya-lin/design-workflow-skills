@@ -36,6 +36,19 @@ CSS 變數區列出可讀且匹配宣告內的 `var(--名稱)` 引用候選，�
 
 只裝這次工作需要的 skills，**不必全部 19 個都裝**。依[資料夾複製安裝教學](docs/BEGINNER.zh-TW.md)操作，保留所選 skill 的 references、scripts 與隨附素材。
 
+**一行指令安裝。** 有 Node.js 22.20 以上，就能用 Vercel Labs 的 [skills CLI](https://github.com/vercel-labs/skills) 把選好的 skill 裝進目前的專案。加上 `-g` 則是裝給所有專案用。
+
+```sh
+# 先列出 19 個 skill，不會安裝任何東西
+npx skills add karenya-lin/design-workflow-skills --list
+
+# 只裝一個 skill 給一個 agent，例如 Claude Code 或 Codex
+npx skills add karenya-lin/design-workflow-skills --skill ui-element-inspector -a claude-code
+npx skills add karenya-lin/design-workflow-skills --skill rtl-arabic-ui -a codex
+```
+
+這個 CLI 會收集匿名使用資料，設定 `DISABLE_TELEMETRY=1` 或 `DO_NOT_TRACK=1` 就會關閉。安裝前先讀該 skill 的 `SKILL.md` 和 scripts。沒有 Node.js 的話，照上面的資料夾複製教學安裝，效果一樣。
+
 | 目標 | 主要 Skill | 真的需要才加 |
 |---|---|---|
 | 指認一個叫不出名字的 UI 元素 | `ui-element-inspector` | 要重用專案設定時才加 `optional-skill-profile` |
