@@ -45,6 +45,11 @@ CSS 變數區列出可讀且匹配宣告內的 `var(--名稱)` 引用候選，�
 | 對帳今天做了什麼 | `work-sync-daily` | 只接使用者核准的 Calendar／Jira／資料來源 |
 | 草擬週報 | `work-report-weekly` | 需要時才接選定的 Calendar／資料來源 |
 | 對帳內容製作狀態 | `content-pipeline-dashboard` | 只接核准的內容來源 |
+| 把需求分流到對的 Skill 或工具 | `ai-workflow-orchestrator` | 只加分流後真的選到的專項 Skill |
+| 狀態顯示和真實來源不一致 | `state-drift-review` | 核准的修復要帶到驗收時才加 `reliable-delivery` |
+| 確認執行中的介面真的能用 | `uiux-runtime-audit` | 要獨立無障礙檢查才加 `a11y-review` |
+| 中斷或交接後把工作做到驗收 | `reliable-delivery` | 多個 agent 共用這份工作時才加 `multi-session-protocol` |
+| 設計或檢查阿拉伯文／RTL 畫面 | `rtl-arabic-ui` | 要對照設計、巡狀態或查 RTL 焦點順序時才加 `ui-design-review`、`states-preview-loop` 或 `a11y-review` |
 
 **不要預設把 `uiux-checks` 和所有專項 Skill 一次全裝。** 先選一個主要 Skill，再加這次工作真的需要的檢查。
 
@@ -206,9 +211,10 @@ Runner 可重複 `--phase`，依選取順序去重。先跑指令、AI 計畫另
 | 開始 | `optional-skill-profile`、`multi-session-protocol` |
 | 指認元素 | `ui-element-inspector`：Hover 看名稱／父容器，點選複製給 AI |
 | 設計 | `variant-review-loop`、`figma-write` |
-| 檢查 | `uiux-checks`、`states-preview-loop`、`ui-design-review`、`a11y-review` |
+| 檢查 | `uiux-checks`、`states-preview-loop`、`ui-design-review`、`a11y-review`、`uiux-runtime-audit`、`rtl-arabic-ui` |
 | 修補 | `audit-fix-loop-no-preview` |
 | 工作整理 | `work-sync-daily`、`work-report-weekly`、`content-pipeline-dashboard` |
+| 分流與交付 | `ai-workflow-orchestrator`、`state-drift-review`、`reliable-delivery` |
 
 這個 repo 內有 19 個同層 Skill 資料夾，但**不需要 19 個全部安裝**。完整 checkout 可以保留做文件與測試；實際安裝時，只複製這次需要的 Skill 資料夾，並保留該 Skill 自己的 `references/`、`scripts/`、`assets/`。
 

@@ -45,6 +45,11 @@ Install only what your task needs; all 19 skills are not mandatory. Use the [fol
 | Reconcile today's work | `work-sync-daily` | Only the approved Calendar/Jira/source connectors |
 | Draft a weekly report | `work-report-weekly` | Optional selected Calendar/source access |
 | Reconcile content status | `content-pipeline-dashboard` | Only the approved content sources |
+| Route a request to the right skill or tool | `ai-workflow-orchestrator` | Only the specialist skills the routing actually selects |
+| Resolve a status that disagrees with its source | `state-drift-review` | `reliable-delivery` to carry an approved repair to acceptance |
+| Check that a running interface is actually usable | `uiux-runtime-audit` | `a11y-review` for a dedicated accessibility pass |
+| Carry interrupted or handed-off work to acceptance | `reliable-delivery` | `multi-session-protocol` when several agents share the work |
+| Design or review Arabic/RTL screens | `rtl-arabic-ui` | `ui-design-review`, `states-preview-loop` or `a11y-review` for design, state or RTL focus-order checks |
 
 **Do not install `uiux-checks` plus every specialist by default.** Use one primary skill, then add only the checks the task actually requires.
 
