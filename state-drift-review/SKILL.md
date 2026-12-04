@@ -32,7 +32,7 @@ Public examples must use placeholders such as `canonical_source`, `mirror_view`,
 
 If a repair would mutate a real system, require the task's normal scoped authorization first. This skill itself grants no write access.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected output
 

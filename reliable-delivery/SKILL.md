@@ -25,7 +25,7 @@ Checkpoints and examples must be safe to publish. Replace private repository nam
 
 Never publish raw logs or receipts that may contain secrets, customer/work data, private prompts or internal topology.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected handoff receipt
 

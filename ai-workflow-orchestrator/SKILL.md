@@ -32,7 +32,7 @@ For public examples and receipts, use synthetic or redacted values. Never publis
 - private model/provider rosters, quotas, billing details or internal availability;
 - raw private logs, prompts, payloads or account identifiers.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected receipt
 
