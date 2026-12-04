@@ -36,6 +36,19 @@ Current interaction: hover the preview to open Inspect; click to select. [Update
 
 Install only what your task needs; all 19 skills are not mandatory. Use the [folder-copy installation guide](docs/BEGINNER.en.md#1-download-and-install), preserving each selected skill's bundled references, scripts and assets.
 
+**One-command install.** With Node.js 22.20 or later, the [skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs installs the skills you pick into your current project. Add `-g` to install them for every project.
+
+```sh
+# List the 19 skills without installing anything
+npx skills add karenya-lin/design-workflow-skills --list
+
+# Install one skill for one agent, for example Claude Code or Codex
+npx skills add karenya-lin/design-workflow-skills --skill ui-element-inspector -a claude-code
+npx skills add karenya-lin/design-workflow-skills --skill rtl-arabic-ui -a codex
+```
+
+The CLI collects anonymous usage data. Set `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` to turn it off. Read a skill's `SKILL.md` and scripts before you install it. Without Node.js, the folder-copy guide above does the same job.
+
 | Goal | Primary skill | Add only if needed |
 |---|---|---|
 | Point at an unnamed UI element | `ui-element-inspector` | `optional-skill-profile` for reusable project settings |
