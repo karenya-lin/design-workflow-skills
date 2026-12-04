@@ -1,6 +1,6 @@
 ---
 name: reliable-delivery
-description: Keep a bounded task moving through its original acceptance criteria across interruptions or handoffs, with explicit checkpoints, targeted verification and truthful completion status.
+description: Keep a bounded task moving through its original acceptance criteria across interruptions or handoffs, with explicit checkpoints, targeted verification and truthful completion status. Use when a task must survive interruptions or handoffs without losing its acceptance criteria.
 ---
 
 # Reliable delivery / 可靠交付
@@ -25,7 +25,7 @@ Checkpoints and examples must be safe to publish. Replace private repository nam
 
 Never publish raw logs or receipts that may contain secrets, customer/work data, private prompts or internal topology.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected handoff receipt
 

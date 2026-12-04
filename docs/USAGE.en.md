@@ -10,7 +10,7 @@ It does not edit external skills' own settings or connect accounts.
 
 ## Install and trigger
 
-Copy the 14 sibling skill folders into your agent's configured skill directory.
+Copy the 19 sibling skill folders into your agent's configured skill directory.
 Do not overwrite an existing private skill with the same name: use a separate agent
 profile/installation or compare and explicitly migrate first. Keep this checkout
 for runner/scripts/tests; do not copy runtime profiles into it.

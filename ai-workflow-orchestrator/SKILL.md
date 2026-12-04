@@ -1,6 +1,6 @@
 ---
 name: ai-workflow-orchestrator
-description: Route bounded work through deterministic rules, labels and installed skills first, using semantic classification only for unresolved meaning and preserving explicit fallback and receipts.
+description: Route bounded work through deterministic rules, labels and installed skills first, using semantic classification only for unresolved meaning and preserving explicit fallback and receipts. Use when a request has to be routed to skills or tools and the routing decision must stay auditable.
 ---
 
 # AI workflow orchestrator / AI 工作流程協調器
@@ -32,7 +32,7 @@ For public examples and receipts, use synthetic or redacted values. Never publis
 - private model/provider rosters, quotas, billing details or internal availability;
 - raw private logs, prompts, payloads or account identifiers.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected receipt
 

@@ -1,6 +1,6 @@
 ---
 name: state-drift-review
-description: Diagnose disagreements between an authoritative source and its mirrors, indexes, dashboards or runtime status before proposing the smallest safe repair.
+description: Diagnose disagreements between an authoritative source and its mirrors, indexes, dashboards or runtime status before proposing the smallest safe repair. Use when a dashboard, index, mirror or status disagrees with its source of truth.
 ---
 
 # State drift review / 狀態漂移檢查
@@ -32,7 +32,7 @@ Public examples must use placeholders such as `canonical_source`, `mirror_view`,
 
 If a repair would mutate a real system, require the task's normal scoped authorization first. This skill itself grants no write access.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected output
 

@@ -80,5 +80,16 @@ Heartbeat、ACK、queued 狀態都不能單獨證明整條流程健康或完成�
 
 ## 每步畫面 / Step pictures
 
-v0.1 不放真實 production 截圖；後續只可使用 synthetic fixture 或完整去識別化畫面。  
-v0.1 includes no real production captures; future images must use synthetic fixtures or fully redacted views.
+本機排版的教學示範，不代表已連接帳號或完成操作。 / Locally rendered instructional examples, not live account or agent execution.
+
+### English
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 en](screenshots/step-01-en.png)](screenshots/step-01-en.png) | [![Step 2 en](screenshots/step-02-en.png)](screenshots/step-02-en.png) | [![Step 3 en](screenshots/step-03-en.png)](screenshots/step-03-en.png) |
+
+### 繁體中文
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 zh-TW](screenshots/step-01-zh-TW.png)](screenshots/step-01-zh-TW.png) | [![Step 2 zh-TW](screenshots/step-02-zh-TW.png)](screenshots/step-02-zh-TW.png) | [![Step 3 zh-TW](screenshots/step-03-zh-TW.png)](screenshots/step-03-zh-TW.png) |

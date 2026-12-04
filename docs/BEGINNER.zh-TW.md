@@ -44,7 +44,7 @@ cd design-workflow-skills
 來源：[Codex](https://learn.chatgpt.com/docs/build-skills)、
 [Claude Code](https://code.claude.com/docs/en/skills)。
 
-從首頁 **14 個可用 skills** 中選擇本次需要的資料夾，複製到所選目錄，
+從首頁 **19 個可用 skills** 中選擇本次需要的資料夾，複製到所選目錄，
 維持同層關係，讓相互引用可讀。例如：
 
 ```text

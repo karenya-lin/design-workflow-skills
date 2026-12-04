@@ -81,5 +81,16 @@ Customize controlled labels, skill registry, fallback thresholds and receipt fie
 
 ## 每步畫面 / Step pictures
 
-v0.1 先提供可審核的流程圖；不捏造未執行的 screenshots。其他 AI 可在實際 synthetic fixture 驗證後補圖。  
-v0.1 includes an auditable workflow diagram only; no fabricated screenshots. Additional agents may add captures after a real synthetic-fixture run.
+本機排版的教學示範，不代表已連接帳號或完成操作。 / Locally rendered instructional examples, not live account or agent execution.
+
+### English
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 en](screenshots/step-01-en.png)](screenshots/step-01-en.png) | [![Step 2 en](screenshots/step-02-en.png)](screenshots/step-02-en.png) | [![Step 3 en](screenshots/step-03-en.png)](screenshots/step-03-en.png) |
+
+### 繁體中文
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 zh-TW](screenshots/step-01-zh-TW.png)](screenshots/step-01-zh-TW.png) | [![Step 2 zh-TW](screenshots/step-02-zh-TW.png)](screenshots/step-02-zh-TW.png) | [![Step 3 zh-TW](screenshots/step-03-zh-TW.png)](screenshots/step-03-zh-TW.png) |

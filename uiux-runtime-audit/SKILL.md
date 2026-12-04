@@ -1,6 +1,6 @@
 ---
 name: uiux-runtime-audit
-description: Audit a running or inspectable interface for reachability, state clarity, mobile behavior, accessibility and privacy risks, separating observed evidence from unverified behavior.
+description: Audit a running or inspectable interface for reachability, state clarity, mobile behavior, accessibility and privacy risks, separating observed evidence from unverified behavior. Use when a running interface needs UX, accessibility or privacy evidence rather than a design review.
 ---
 
 # UI/UX runtime audit / UIUX 執行期檢查
@@ -26,7 +26,7 @@ Use synthetic or approved test data. Never capture or publish passwords, tokens,
 
 Do not execute production JavaScript, submit forms, send analytics events or mutate records unless the specific run has authorized that action.
 
-Follow [public-skill sanitization](../docs/PUBLIC-SKILL-SANITIZATION.md).
+Follow [public-skill sanitization](references/public-skill-sanitization.md).
 
 ## Expected output
 
