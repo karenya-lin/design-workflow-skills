@@ -92,6 +92,16 @@ Rules come from a side-by-side EN/AR review of the market leader's production si
 
 ## 每步畫面 / Step pictures
 
-v0.1 先提供流程圖。參考網站截圖不公開；實際 screenshots 需等 synthetic fixture 驗證後再補。
+本機排版的教學示範，不代表已連接帳號或完成操作；參考網站截圖不公開。 / Locally rendered instructional examples, not live account or agent execution; reference-site screenshots are not published.
 
-v0.1 starts with the workflow diagram. Reference-site screenshots are not published; add screenshots only after a synthetic-fixture validation.
+### English
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 en](screenshots/step-01-en.png)](screenshots/step-01-en.png) | [![Step 2 en](screenshots/step-02-en.png)](screenshots/step-02-en.png) | [![Step 3 en](screenshots/step-03-en.png)](screenshots/step-03-en.png) |
+
+### 繁體中文
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 zh-TW](screenshots/step-01-zh-TW.png)](screenshots/step-01-zh-TW.png) | [![Step 2 zh-TW](screenshots/step-02-zh-TW.png)](screenshots/step-02-zh-TW.png) | [![Step 3 zh-TW](screenshots/step-03-zh-TW.png)](screenshots/step-03-zh-TW.png) |

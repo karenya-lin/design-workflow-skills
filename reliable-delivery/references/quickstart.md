@@ -81,5 +81,16 @@ This skill does not create locks, reviewer independence, CI, deployment or backg
 
 ## 每步畫面 / Step pictures
 
-v0.1 先提供流程圖。實際 screenshots 需等 synthetic fixture 驗證後再補。  
-v0.1 starts with the workflow diagram. Add screenshots only after a real synthetic-fixture validation.
+本機排版的教學示範，不代表已連接帳號或完成操作。 / Locally rendered instructional examples, not live account or agent execution.
+
+### English
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 en](screenshots/step-01-en.png)](screenshots/step-01-en.png) | [![Step 2 en](screenshots/step-02-en.png)](screenshots/step-02-en.png) | [![Step 3 en](screenshots/step-03-en.png)](screenshots/step-03-en.png) |
+
+### 繁體中文
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![Step 1 zh-TW](screenshots/step-01-zh-TW.png)](screenshots/step-01-zh-TW.png) | [![Step 2 zh-TW](screenshots/step-02-zh-TW.png)](screenshots/step-02-zh-TW.png) | [![Step 3 zh-TW](screenshots/step-03-zh-TW.png)](screenshots/step-03-zh-TW.png) |

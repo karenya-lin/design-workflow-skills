@@ -285,7 +285,7 @@ See [testing and manual acceptance](docs/TESTING.md).
 
 Click a skill below to jump; expand its gallery and click a picture for full size. UI Inspect images are actual local UI captures. Other skills show locally rendered **instructional examples**, not live AI/service execution.
 
-[a11y-review](#guide-a11y-review) · [audit-fix-loop-no-preview](#guide-audit-fix-loop-no-preview) · [content-pipeline-dashboard](#guide-content-pipeline-dashboard) · [figma-workflow-rebrand](#guide-figma-workflow-rebrand) · [figma-write](#guide-figma-write) · [multi-session-protocol](#guide-multi-session-protocol) · [optional-skill-profile](#guide-optional-skill-profile) · [states-preview-loop](#guide-states-preview-loop) · [ui-design-review](#guide-ui-design-review) · [ui-element-inspector](#guide-ui-element-inspector) · [uiux-checks](#guide-uiux-checks) · [variant-review-loop](#guide-variant-review-loop) · [work-report-weekly](#guide-work-report-weekly) · [work-sync-daily](#guide-work-sync-daily)
+[a11y-review](#guide-a11y-review) · [ai-workflow-orchestrator](#guide-ai-workflow-orchestrator) · [audit-fix-loop-no-preview](#guide-audit-fix-loop-no-preview) · [content-pipeline-dashboard](#guide-content-pipeline-dashboard) · [figma-workflow-rebrand](#guide-figma-workflow-rebrand) · [figma-write](#guide-figma-write) · [multi-session-protocol](#guide-multi-session-protocol) · [optional-skill-profile](#guide-optional-skill-profile) · [reliable-delivery](#guide-reliable-delivery) · [rtl-arabic-ui](#guide-rtl-arabic-ui) · [state-drift-review](#guide-state-drift-review) · [states-preview-loop](#guide-states-preview-loop) · [ui-design-review](#guide-ui-design-review) · [ui-element-inspector](#guide-ui-element-inspector) · [uiux-checks](#guide-uiux-checks) · [uiux-runtime-audit](#guide-uiux-runtime-audit) · [variant-review-loop](#guide-variant-review-loop) · [work-report-weekly](#guide-work-report-weekly) · [work-sync-daily](#guide-work-sync-daily)
 
 <a id="guide-a11y-review"></a>
 
@@ -297,6 +297,19 @@ Click a skill below to jump; expand its gallery and click a picture for full siz
 | Step 1 | Step 2 | Step 3 |
 |---|---|---|
 | [![a11y-review Step 1 en](a11y-review/references/screenshots/step-01-en.png)](a11y-review/references/screenshots/step-01-en.png) | [![a11y-review Step 2 en](a11y-review/references/screenshots/step-02-en.png)](a11y-review/references/screenshots/step-02-en.png) | [![a11y-review Step 3 en](a11y-review/references/screenshots/step-03-en.png)](a11y-review/references/screenshots/step-03-en.png) |
+
+</details>
+
+<a id="guide-ai-workflow-orchestrator"></a>
+
+<details>
+<summary>ai-workflow-orchestrator · Instructional examples · Step 1 → 2 → 3</summary>
+
+[Complete how-to, options and finish](ai-workflow-orchestrator/references/quickstart.md)
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![ai-workflow-orchestrator Step 1 en](ai-workflow-orchestrator/references/screenshots/step-01-en.png)](ai-workflow-orchestrator/references/screenshots/step-01-en.png) | [![ai-workflow-orchestrator Step 2 en](ai-workflow-orchestrator/references/screenshots/step-02-en.png)](ai-workflow-orchestrator/references/screenshots/step-02-en.png) | [![ai-workflow-orchestrator Step 3 en](ai-workflow-orchestrator/references/screenshots/step-03-en.png)](ai-workflow-orchestrator/references/screenshots/step-03-en.png) |
 
 </details>
 
@@ -378,6 +391,45 @@ Click a skill below to jump; expand its gallery and click a picture for full siz
 
 </details>
 
+<a id="guide-reliable-delivery"></a>
+
+<details>
+<summary>reliable-delivery · Instructional examples · Step 1 → 2 → 3</summary>
+
+[Complete how-to, options and finish](reliable-delivery/references/quickstart.md)
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![reliable-delivery Step 1 en](reliable-delivery/references/screenshots/step-01-en.png)](reliable-delivery/references/screenshots/step-01-en.png) | [![reliable-delivery Step 2 en](reliable-delivery/references/screenshots/step-02-en.png)](reliable-delivery/references/screenshots/step-02-en.png) | [![reliable-delivery Step 3 en](reliable-delivery/references/screenshots/step-03-en.png)](reliable-delivery/references/screenshots/step-03-en.png) |
+
+</details>
+
+<a id="guide-rtl-arabic-ui"></a>
+
+<details>
+<summary>rtl-arabic-ui · Instructional examples · Step 1 → 2 → 3</summary>
+
+[Complete how-to, options and finish](rtl-arabic-ui/references/quickstart.md)
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![rtl-arabic-ui Step 1 en](rtl-arabic-ui/references/screenshots/step-01-en.png)](rtl-arabic-ui/references/screenshots/step-01-en.png) | [![rtl-arabic-ui Step 2 en](rtl-arabic-ui/references/screenshots/step-02-en.png)](rtl-arabic-ui/references/screenshots/step-02-en.png) | [![rtl-arabic-ui Step 3 en](rtl-arabic-ui/references/screenshots/step-03-en.png)](rtl-arabic-ui/references/screenshots/step-03-en.png) |
+
+</details>
+
+<a id="guide-state-drift-review"></a>
+
+<details>
+<summary>state-drift-review · Instructional examples · Step 1 → 2 → 3</summary>
+
+[Complete how-to, options and finish](state-drift-review/references/quickstart.md)
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![state-drift-review Step 1 en](state-drift-review/references/screenshots/step-01-en.png)](state-drift-review/references/screenshots/step-01-en.png) | [![state-drift-review Step 2 en](state-drift-review/references/screenshots/step-02-en.png)](state-drift-review/references/screenshots/step-02-en.png) | [![state-drift-review Step 3 en](state-drift-review/references/screenshots/step-03-en.png)](state-drift-review/references/screenshots/step-03-en.png) |
+
+</details>
+
 <a id="guide-states-preview-loop"></a>
 
 <details>
@@ -427,6 +479,19 @@ Click a skill below to jump; expand its gallery and click a picture for full siz
 | Step 1 | Step 2 | Step 3 |
 |---|---|---|
 | [![uiux-checks Step 1 en](uiux-checks/references/screenshots/step-01-en.png)](uiux-checks/references/screenshots/step-01-en.png) | [![uiux-checks Step 2 en](uiux-checks/references/screenshots/step-02-en.png)](uiux-checks/references/screenshots/step-02-en.png) | [![uiux-checks Step 3 en](uiux-checks/references/screenshots/step-03-en.png)](uiux-checks/references/screenshots/step-03-en.png) |
+
+</details>
+
+<a id="guide-uiux-runtime-audit"></a>
+
+<details>
+<summary>uiux-runtime-audit · Instructional examples · Step 1 → 2 → 3</summary>
+
+[Complete how-to, options and finish](uiux-runtime-audit/references/quickstart.md)
+
+| Step 1 | Step 2 | Step 3 |
+|---|---|---|
+| [![uiux-runtime-audit Step 1 en](uiux-runtime-audit/references/screenshots/step-01-en.png)](uiux-runtime-audit/references/screenshots/step-01-en.png) | [![uiux-runtime-audit Step 2 en](uiux-runtime-audit/references/screenshots/step-02-en.png)](uiux-runtime-audit/references/screenshots/step-02-en.png) | [![uiux-runtime-audit Step 3 en](uiux-runtime-audit/references/screenshots/step-03-en.png)](uiux-runtime-audit/references/screenshots/step-03-en.png) |
 
 </details>
 

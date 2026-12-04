@@ -76,4 +76,4 @@ flowchart LR
 
 ## 公開 Skill 資安 / Public skill safety
 
-公開前依 [Public Skill Sanitization](PUBLIC-SKILL-SANITIZATION.md) 去識別化。新 v0.1 skills 目前提供 workflow diagram，不以假 screenshots 冒充實測證據。
+公開前依 [Public Skill Sanitization](PUBLIC-SKILL-SANITIZATION.md) 去識別化。v0.1 skills 現在也有本機排版的 Step 1／2／3 教學示範圖，跟其他 skills 一樣只是教學，不是實測截圖或執行證據。 / The v0.1 skills now also have locally rendered Step 1/2/3 instructional pictures; like the other skills' pictures, they are teaching aids, not captures or evidence of execution.
