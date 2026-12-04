@@ -1,5 +1,7 @@
 # Design Workflow Skills — 可自訂設計工作流程包
 
+由 **Karenya Lin** 製作與維護 · [karenyalin.com](https://karenyalin.com) · [@karenya-lin](https://github.com/karenya-lin)。轉用條款見 [License](LICENSE)。
+
 **交付狀態：** [每個 skill 已驗證與仍在測試的範圍](docs/RELEASE-STATUS.md)。UI Inspect 本機主要流程已測，DevTools 擴充套件尚未交付。
 
 ## 誰做什麼？先用配合 AI 的 Skill 版

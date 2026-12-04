@@ -1,5 +1,7 @@
 # Design Workflow Skills
 
+Created and maintained by **Karenya Lin** · [karenyalin.com](https://karenyalin.com) · [@karenya-lin](https://github.com/karenya-lin). See [License](LICENSE) for reuse terms.
+
 **Release status:** [What is verified and what is still testing, for every skill](docs/RELEASE-STATUS.md). UI Inspect's main local workflow is tested. DevTools extensions are not released.
 
 ## Who does what? Start with the AI-assisted skill
