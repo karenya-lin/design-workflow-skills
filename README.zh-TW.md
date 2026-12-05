@@ -36,6 +36,19 @@ CSS 變數區列出可讀且匹配宣告內的 `var(--名稱)` 引用候選，�
 
 只裝這次工作需要的 skills，**不必全部 19 個都裝**。依[資料夾複製安裝教學](docs/BEGINNER.zh-TW.md)操作，保留所選 skill 的 references、scripts 與隨附素材。
 
+**一行指令安裝。** 有 Node.js 22.20 以上，就能用 Vercel Labs 的 [skills CLI](https://github.com/vercel-labs/skills) 把選好的 skill 裝進目前的專案。加上 `-g` 則是裝給所有專案用。
+
+```sh
+# 先列出 19 個 skill，不會安裝任何東西
+npx skills add karenya-lin/design-workflow-skills --list
+
+# 只裝一個 skill 給一個 agent，例如 Claude Code 或 Codex
+npx skills add karenya-lin/design-workflow-skills --skill ui-element-inspector -a claude-code
+npx skills add karenya-lin/design-workflow-skills --skill rtl-arabic-ui -a codex
+```
+
+這個 CLI 會收集匿名使用資料，設定 `DISABLE_TELEMETRY=1` 或 `DO_NOT_TRACK=1` 就會關閉。安裝前先讀該 skill 的 `SKILL.md` 和 scripts。沒有 Node.js 的話，照上面的資料夾複製教學安裝，效果一樣。
+
 | 目標 | 主要 Skill | 真的需要才加 |
 |---|---|---|
 | 指認一個叫不出名字的 UI 元素 | `ui-element-inspector` | 要重用專案設定時才加 `optional-skill-profile` |
@@ -185,7 +198,7 @@ next=copy-review
 | [state-drift-review](state-drift-review/references/quickstart.md) | 分開 canonical truth 與 mirror，分類 drift，以 read-back evidence 驗證最小修復。 |
 | [uiux-runtime-audit](uiux-runtime-audit/references/quickstart.md) | 檢查實際可點擊性、狀態、手機／鍵盤與隱私，把有證據和未驗項目分開。 |
 | [reliable-delivery](reliable-delivery/references/quickstart.md) | 把原始驗收條件帶過中斷與交接，避免把進度誤寫成完成。 |
-| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | 以大型中東在地零售商的正式中英阿雙語網站為基準，逐一判定轉、不轉、部分轉。電話、金額、時間與 email 有固定寫法與 bidi 測試字串，先擋下最常見的 RTL 錯誤。 |
+| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | 以大型中東在地零售商的正式中英阿雙語網站為基準，逐一判定轉、不轉、部分轉。電話、金額、時間與 email 有固定寫法與 bidi 測試字串，先擋下最常見的 RTL 錯誤。會做這個 skill，是因為 AI 直接回答的 RTL 做法太片面，和阿拉伯當地龍頭企業的實際做法不一樣。 |
 
 ## 新手從這裡開始
 
@@ -382,6 +395,8 @@ Nielsen 的來源／MIT 條件及 TWG 排除理由見 [第三方聲明](THIRD_PA
 
 <details>
 <summary>rtl-arabic-ui · 教學示範 · Step 1 → 2 → 3</summary>
+
+**為什麼做這個 skill**：前端直接問 AI 怎麼做 RTL 畫面時，AI 給的資料太片面，和我們合作的阿拉伯當地龍頭企業實際的 RTL UX 做法不一樣。所以我做了詳細的示範案例與說明，寫成這個 skill，讓 AI 跑出來的 UIUX 是對的。
 
 [完整使用方式、選填與結束交接](rtl-arabic-ui/references/quickstart.md)
 

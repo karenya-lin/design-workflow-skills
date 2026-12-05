@@ -36,6 +36,19 @@ Current interaction: hover the preview to open Inspect; click to select. [Update
 
 Install only what your task needs; all 19 skills are not mandatory. Use the [folder-copy installation guide](docs/BEGINNER.en.md#1-download-and-install), preserving each selected skill's bundled references, scripts and assets.
 
+**One-command install.** With Node.js 22.20 or later, the [skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs installs the skills you pick into your current project. Add `-g` to install them for every project.
+
+```sh
+# List the 19 skills without installing anything
+npx skills add karenya-lin/design-workflow-skills --list
+
+# Install one skill for one agent, for example Claude Code or Codex
+npx skills add karenya-lin/design-workflow-skills --skill ui-element-inspector -a claude-code
+npx skills add karenya-lin/design-workflow-skills --skill rtl-arabic-ui -a codex
+```
+
+The CLI collects anonymous usage data. Set `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` to turn it off. Read a skill's `SKILL.md` and scripts before you install it. Without Node.js, the folder-copy guide above does the same job.
+
 | Goal | Primary skill | Add only if needed |
 |---|---|---|
 | Point at an unnamed UI element | `ui-element-inspector` | `optional-skill-profile` for reusable project settings |
@@ -186,7 +199,7 @@ Each guide covers project types, lifecycle stages, preparation, Step 1/2/3, fini
 | [state-drift-review](state-drift-review/references/quickstart.md) | Separate canonical truth from mirrors, classify drift and propose the smallest safe repair with read-back evidence. |
 | [uiux-runtime-audit](uiux-runtime-audit/references/quickstart.md) | Check real interaction reachability, state clarity, mobile/keyboard behavior and privacy while separating observed from unverified. |
 | [reliable-delivery](reliable-delivery/references/quickstart.md) | Carry original acceptance through interruptions and handoffs so progress is not mistaken for completion. |
-| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | Classify every element as mirror, keep or partial using a large Middle East retailer's production EN/AR site as the baseline. Phone, price, time and email patterns plus bidi test strings catch the most common RTL defects first. |
+| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | Classify every element as mirror, keep or partial using a large Middle East retailer's production EN/AR site as the baseline. Phone, price, time and email patterns plus bidi test strings catch the most common RTL defects first. I made it because AI answers on RTL were partial and differed from how a leading local enterprise in the Arab region actually does RTL UX. |
 
 
 ## Start here
@@ -415,6 +428,8 @@ Click a skill below to jump; expand its gallery and click a picture for full siz
 
 <details>
 <summary>rtl-arabic-ui · Instructional examples · Step 1 → 2 → 3</summary>
+
+**Why I made it**: frontend engineers were asking AI directly how to build RTL screens, and the answers were partial. They did not match how a leading local enterprise in the Arab region that we work with actually designs its RTL UX. So I wrote detailed worked examples and explanations into this skill, and the UIUX that AI produces follows real RTL practice.
 
 [Complete how-to, options and finish](rtl-arabic-ui/references/quickstart.md)
 
