@@ -199,7 +199,7 @@ Each guide covers project types, lifecycle stages, preparation, Step 1/2/3, fini
 | [state-drift-review](state-drift-review/references/quickstart.md) | Separate canonical truth from mirrors, classify drift and propose the smallest safe repair with read-back evidence. |
 | [uiux-runtime-audit](uiux-runtime-audit/references/quickstart.md) | Check real interaction reachability, state clarity, mobile/keyboard behavior and privacy while separating observed from unverified. |
 | [reliable-delivery](reliable-delivery/references/quickstart.md) | Carry original acceptance through interruptions and handoffs so progress is not mistaken for completion. |
-| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | Classify every element as mirror, keep or partial using a large Middle East retailer's production EN/AR site as the baseline. Phone, price, time and email patterns plus bidi test strings catch the most common RTL defects first. |
+| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | Classify every element as mirror, keep or partial using a large Middle East retailer's production EN/AR site as the baseline. Phone, price, time and email patterns plus bidi test strings catch the most common RTL defects first. I made it because AI answers on RTL were partial and differed from how a leading local enterprise in the Arab region actually does RTL UX. |
 
 
 ## Start here
@@ -428,6 +428,8 @@ Click a skill below to jump; expand its gallery and click a picture for full siz
 
 <details>
 <summary>rtl-arabic-ui · Instructional examples · Step 1 → 2 → 3</summary>
+
+**Why I made it**: frontend engineers were asking AI directly how to build RTL screens, and the answers were partial. They did not match how a leading local enterprise in the Arab region that we work with actually designs its RTL UX. So I wrote detailed worked examples and explanations into this skill, and the UIUX that AI produces follows real RTL practice.
 
 [Complete how-to, options and finish](rtl-arabic-ui/references/quickstart.md)
 

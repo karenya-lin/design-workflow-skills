@@ -198,7 +198,7 @@ next=copy-review
 | [state-drift-review](state-drift-review/references/quickstart.md) | 分開 canonical truth 與 mirror，分類 drift，以 read-back evidence 驗證最小修復。 |
 | [uiux-runtime-audit](uiux-runtime-audit/references/quickstart.md) | 檢查實際可點擊性、狀態、手機／鍵盤與隱私，把有證據和未驗項目分開。 |
 | [reliable-delivery](reliable-delivery/references/quickstart.md) | 把原始驗收條件帶過中斷與交接，避免把進度誤寫成完成。 |
-| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | 以大型中東在地零售商的正式中英阿雙語網站為基準，逐一判定轉、不轉、部分轉。電話、金額、時間與 email 有固定寫法與 bidi 測試字串，先擋下最常見的 RTL 錯誤。 |
+| [rtl-arabic-ui](rtl-arabic-ui/references/quickstart.md) | 以大型中東在地零售商的正式中英阿雙語網站為基準，逐一判定轉、不轉、部分轉。電話、金額、時間與 email 有固定寫法與 bidi 測試字串，先擋下最常見的 RTL 錯誤。會做這個 skill，是因為 AI 直接回答的 RTL 做法太片面，和阿拉伯當地龍頭企業的實際做法不一樣。 |
 
 ## 新手從這裡開始
 
@@ -395,6 +395,8 @@ Nielsen 的來源／MIT 條件及 TWG 排除理由見 [第三方聲明](THIRD_PA
 
 <details>
 <summary>rtl-arabic-ui · 教學示範 · Step 1 → 2 → 3</summary>
+
+**為什麼做這個 skill**：前端直接問 AI 怎麼做 RTL 畫面時，AI 給的資料太片面，和我們合作的阿拉伯當地龍頭企業實際的 RTL UX 做法不一樣。所以我做了詳細的示範案例與說明，寫成這個 skill，讓 AI 跑出來的 UIUX 是對的。
 
 [完整使用方式、選填與結束交接](rtl-arabic-ui/references/quickstart.md)
 
