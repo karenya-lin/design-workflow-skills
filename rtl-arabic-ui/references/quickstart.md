@@ -1,5 +1,11 @@
 # 阿拉伯文 RTL 介面規則 / RTL Arabic UI rules
 
+## 為什麼做這個 skill / Why this skill exists
+
+前端直接問 AI 怎麼做 RTL 畫面時，AI 給的資料太片面，和我們合作的阿拉伯當地龍頭企業實際的 RTL UX 做法不一樣。所以我做了詳細的示範案例與說明，寫成這個 skill，讓 AI 跑出來的 UIUX 是對的。
+
+Frontend engineers were asking AI directly how to build RTL screens, and the answers were partial. They did not match how a leading local enterprise in the Arab region that we work with actually designs its RTL UX. So I wrote detailed worked examples and explanations into this skill, and the UIUX that AI produces follows real RTL practice.
+
 ## 兩個好處 / Two benefits
 
 用一個大型中東在地零售商的正式雙語網站當基準，直接知道哪些要轉、哪些不轉、哪些只轉外框，不必每個元件都重新爭論。電話、金額、時間與 email 有固定寫法與測試字串，最容易出錯的地方先擋下來。
