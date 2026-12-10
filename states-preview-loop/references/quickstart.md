@@ -87,6 +87,32 @@ Say “change settings for this run,” “use once without saving,” or “sto
 
 Task-specific nodes, comparison dimensions, standards and variant IDs are generally supplied in the current conversation, not all persisted profile fields. Save only fields supported by `optional-skill-profile` (if installed, see its `references/fields.md`); otherwise keep the choice session-scoped.
 
+### 截圖小工具（選用）/ Screenshot helper (optional)
+
+`scripts/capture_states.mjs` 會依狀態 × 寬度截圖，並在指定資料夾產生 `states.html` 對照表（列是狀態、欄是寬度）。需要 Node.js，並在**你的專案資料夾**安裝 Playwright，不要全域安裝：
+
+`scripts/capture_states.mjs` captures every state at every width and writes a `states.html` contact sheet (rows = states, columns = widths) into the folder you choose. It needs Node.js and Playwright installed in **your project folder**, never globally:
+
+```sh
+npm i -D playwright
+npx playwright install chromium
+node <skill-folder>/scripts/capture_states.mjs --help
+node <skill-folder>/scripts/capture_states.mjs --url http://127.0.0.1:4321/card.html --widths 390,1280 --out ./states-out
+```
+
+多個狀態用 JSON 設定檔 / Several states use a JSON config:
+
+```json
+{"widths": [390, 1280], "states": [
+  {"name": "normal", "url": "http://127.0.0.1:4321/card.html"},
+  {"name": "empty", "url": "http://127.0.0.1:4321/card.html?state=empty"}
+]}
+```
+
+`node <skill-folder>/scripts/capture_states.mjs --config states.json --out ./states-out`。預設只接受本機或 `file:` 網址，擋掉其他來源的請求；`--dry-run` 只列計畫不寫檔。截圖只證明畫面渲染，不代表互動已驗。
+
+By default only loopback or `file:` URLs are accepted and requests to other origins are blocked; `--dry-run` prints the plan without writing. Screenshots prove rendering only, not interactions.
+
 ## 結束與交接 / Finish and hand off
 
 1. 對照上方「你會拿到」確認交付，要求列出本輪版本／範圍、已做、未做與阻擋。 / Check the expected output above and request scope/revision, completed work, gaps and blockers.
