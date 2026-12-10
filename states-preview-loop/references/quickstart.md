@@ -83,9 +83,54 @@ Port, states, locales, viewports and output; reuse an appropriate existing previ
 
 Say “change settings for this run,” “use once without saving,” or “stop at the draft.” The toolkit's `scripts/settings.py` edits shared preferences; it does not edit third-party skills or execute the runner.
 
-個別任務的節點、比較尺寸、標準與方案 ID 等參數通常在當次對話指定，不全是 profile 可保存的欄位。保存格式只接受 [已定義欄位](../../optional-skill-profile/references/fields.md)；沒有相符欄位就保留在當次範圍，不把它偽裝成永久設定。
+個別任務的節點、比較尺寸、標準與方案 ID 等參數通常在當次對話指定，不全是 profile 可保存的欄位。保存格式只接受 `optional-skill-profile` 已定義的欄位（有安裝該 skill 時見它的 `references/fields.md`）；沒有相符欄位就保留在當次範圍，不把它偽裝成永久設定。
 
-Task-specific nodes, comparison dimensions, standards and variant IDs are generally supplied in the current conversation, not all persisted profile fields. Save only [supported fields](../../optional-skill-profile/references/fields.md); otherwise keep the choice session-scoped.
+Task-specific nodes, comparison dimensions, standards and variant IDs are generally supplied in the current conversation, not all persisted profile fields. Save only fields supported by `optional-skill-profile` (if installed, see its `references/fields.md`); otherwise keep the choice session-scoped.
+
+### 截圖小工具（選用）/ Screenshot helper (optional)
+
+`scripts/capture_states.mjs` 會依狀態 × 寬度截圖，並在指定資料夾產生 `states.html` 對照表（列是狀態、欄是寬度）。需要 Node.js，並在**你的專案資料夾**安裝 Playwright，不要全域安裝：
+
+`scripts/capture_states.mjs` captures every state at every width and writes a `states.html` contact sheet (rows = states, columns = widths) into the folder you choose. It needs Node.js and Playwright installed in **your project folder**, never globally:
+
+```sh
+npm i -D playwright
+npx playwright install chromium
+node <skill-folder>/scripts/capture_states.mjs --help
+node <skill-folder>/scripts/capture_states.mjs --url http://127.0.0.1:4321/card.html --widths 390,1280 --out ./states-out
+```
+
+多個狀態用 JSON 設定檔 / Several states use a JSON config:
+
+```json
+{"widths": [390, 1280], "states": [
+  {"name": "normal", "url": "http://127.0.0.1:4321/card.html"},
+  {"name": "empty", "url": "http://127.0.0.1:4321/card.html?state=empty"}
+]}
+```
+
+`node <skill-folder>/scripts/capture_states.mjs --config states.json --out ./states-out`。預設只接受本機或 `file:` 網址，擋掉其他來源的請求；`--dry-run` 只列計畫不寫檔。截圖只證明畫面渲染，不代表互動已驗。
+
+By default only loopback or `file:` URLs are accepted and requests to other origins are blocked; `--dry-run` prints the plan without writing. Screenshots prove rendering only, not interactions.
+
+## 只有截圖或 Figma 時能做到哪裡 / With only screenshots or Figma
+
+| 可以做 / Can check | 做不到，要標未驗 / Cannot check, mark untested |
+|---|---|
+| 把已有的狀態畫面排成「狀態 × 寬度」表，找出缺的格子。 | 實際元件在 loading、error 時的行為與切換。 |
+| 列出設計稿沒畫的狀態，例如空資料、錯誤、超長文字。 | 開 port、起預覽、用 `capture_states.mjs` 截圖，這些都需要能開的網址。 |
+| 比較不同寬度的設計稿是否一致。 | 沒提供的寬度與真實資料長度。 |
+
+With static frames you can build the state × width matrix and point out missing cells (empty, error, long text). Real behavior, previews, ports and the capture helper all need a running URL; static frames are not component behavior.
+
+## 名詞小抄 / Mini glossary
+
+- **state（狀態）**：同一畫面的不同情況：normal、loading、empty、error。 / The same screen in different situations.
+- **viewport**：瀏覽器可視區域的寬 × 高。 / The visible browser area, width × height.
+- **port**：本機預覽服務的入口號碼，例如 `127.0.0.1:4321` 的 4321。 / The number a local preview listens on.
+- **PID**：作業系統給執行中程式的編號，用來確認要不要停哪個程序。 / The OS ID of a running process.
+- **loopback**：只有本機連得到的位址，例如 `127.0.0.1`、`localhost`。 / An address reachable only from this computer.
+- **synthetic data（假資料）**：自己編的測試內容，不用真實客戶資料。 / Made-up test content instead of real data.
 
 ## 結束與交接 / Finish and hand off
 

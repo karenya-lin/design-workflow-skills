@@ -2,33 +2,48 @@
 
 Created and maintained by **Karenya Lin** · [karenyalin.com](https://karenyalin.com) · [@karenya-lin](https://github.com/karenya-lin). See [License](LICENSE) for reuse terms.
 
+**What this is:** a set of written design workflows (skills) that Claude, Codex and other AI agents follow step by step to compare designs, check accessibility, capture UI states and organize work.
+
 **Release status:** [What is verified and what is still testing, for every skill](docs/RELEASE-STATUS.md). UI Inspect's main local workflow is tested. DevTools extensions are not released.
 
-## Who does what? Start with the AI-assisted skill
+<a id="which-claude-do-you-use"></a>
 
-**Too many wrapper divs?** UI Inspect now offers Simplified / Full DOM views and a copyable structure-review request. It folds tool rows without modifying page nodes. [Four illustrated steps](ui-element-inspector/references/dom-structure.md).
+## Which Claude do you use?
 
-**The skill does not send requests to AI automatically.** You review the context, click **Copy change request**, and paste it into the AI conversation you choose.
+You do not need to code. Find the tool you use and follow that route. **Node.js and Python are optional, for the engineer route**; you can skip them if you only want an AI to review designs.
 
-| Step | You | AI / tool |
+### A. claude.ai or the Claude desktop app (no coding)
+
+1. Check that your plan supports skills: the official help lists Free, Pro, Max, Team and Enterprise plans. On Team/Enterprise an owner must enable them in organization settings.
+2. Turn on code execution: **Settings → Capabilities**, enable "Code execution and file creation" (called "Create and edit files" in the updated settings).
+3. On this page click **Code → Download ZIP**, extract it, then zip **one** skill folder on its own (for example `ui-design-review`). The folder itself must be at the top level of the ZIP, not nested in another folder.
+4. Upload: sidebar **Plugins → Add → Upload plugin**; if your sidebar still shows **Customize**, go to **Customize → Skills → + → + Create skill → Upload a skill** and pick the ZIP.
+5. Start a new chat and say "Use ui-design-review to compare these two images."
+
+Notes:
+- Menu names change; the official help is authoritative: [Using Skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude) and [packaging and upload rules](https://support.claude.com/en/articles/12512198-creating-custom-skills). The help describes claude.ai; if the desktop app's menus differ, follow the same help pages.
+- The official help limits a skill description to 200 characters. Some skills in this bundle have longer descriptions and may be rejected on upload; the three recommended below fit.
+- claude.ai runs code in a cloud environment and cannot open a local site on your computer. Skills that need your local site (`ui-element-inspector`, the `states-preview-loop` capture helper) need Claude Code.
+
+### B. Claude Code
+
+Put each skill folder in `~/.claude/skills/` (all projects) or the project's `.claude/skills/` (this project only), one folder per skill. In a new conversation type a slash command such as `/ui-design-review`, or name the skill in your request. Real Windows/macOS paths and how to show hidden folders are in the [beginner guide](docs/BEGINNER.en.md#1-download-and-install). Official docs: [Claude Code skills](https://code.claude.com/docs/en/skills).
+
+### C. Codex
+
+Use `~/.agents/skills/` or the project's `.agents/skills/`, with the same steps as the [beginner guide](docs/BEGINNER.en.md#1-download-and-install). Official docs: [Codex skills](https://learn.chatgpt.com/docs/build-skills).
+
+**Optional engineer route:** with Node.js 22.20+ you can use the [one-command install](#minimum-install-and-optional-companions); with Python 3.11+ you can use the settings menu and runner. Neither is required.
+
+## Three skills for designers to try first
+
+| Skill | Use it when | Paste this to your AI |
 |---|---|---|
-| Start | Tell your AI: “Use ui-element-inspector on this project. Reuse my running local server and its port.” | AI checks project rules and the actual URL, then proposes/sets up authorized temporary development-only inspection. The host must support the needed file/browser operations. |
-| Select | Hover to see names; click the page or DOM tree. | Tool highlights the element and current-page matches. No guessed source filenames or React state. |
-| Scope | Click numbered ticks to locate #1, #2, etc.; exclude items to keep. | “Matches” lists the current group; “To copy” shows included items only. Numbers stay tied to that group until it is rebuilt. |
-| Request | Write “Make #3 orange, keep #2.” Review, copy, paste into your AI chat. | Tool copies selectors, scope, exceptions and your words. **You choose the destination.** |
-| Implement | Ask the AI to make the reviewed change. | AI locates the actual source, edits within scope and verifies. The inspector itself does not edit your project. |
-| Finish | Close the inspector. | AI removes temporary project integration and verifies it is excluded from production. Existing servers are not killed. |
+| `ui-design-review` | The built screen does not look like the design | "Use ui-design-review to compare these two images: the first is a Figma export, the second is the built screen, both 390px wide. List differences in spacing, type size, color and alignment, and mark anything the images cannot prove as untested." |
+| `a11y-review` | You want to check color contrast, small text or small tap targets | "Use a11y-review on this Figma export. Text is #6B7280 on #FFFFFF; compute the contrast and say whether it meets WCAG 2.2 AA. Keyboard and screen reader checks are not possible this time, so mark them untested." |
+| `states-preview-loop` | You want to confirm loading, empty and error states are designed | "Use states-preview-loop on the card screens I attached and list which of normal, loading, empty and error are missing at 390 and 1280 widths." |
 
-**Already running localhost?** Reuse it; a different-port iframe can preview but cannot read its DOM. Ask the AI for authorized project integration. The bundled `rwd-preview.html` demonstrates the tool; it is not a universal URL inspector.
-
-**Online URL?** The current skill overlay is limited to local/file pages. The separately planned Chrome/Edge/Firefox DevTools extension will offer direct inspection after per-page approval. **That extension remains under development and is not included as a verified release.** Both approaches will be retained; this delivery prioritizes the skill.
-
-CSS variable output lists `var(--name)` reference candidates in readable matching declarations. It can miss inherited/nested/inaccessible styles and cannot prove the winning cascade. Arbitrary custom-property values, React state and network payloads are not collected.
-
-[Illustrated walkthrough](docs/VISUAL-GUIDE.md) · [Precise activation and limitations](ui-element-inspector/references/usage.md)
-
-
-Current interaction: hover the preview to open Inspect; click to select. [Updated RWD and hover screenshots](docs/VISUAL-GUIDE.md). Videos below show the earlier controls.
+Each skill's quickstart has a section on what works with only screenshots or Figma. Engineering detail (UI Inspect's DOM, port, iframe and CSS-variable notes, the lean-runtime design and where skills, hooks and connectors belong) is further down this page: [UI Inspect details](#inspector-details) · [Why the runtime stays lean](#lean-runtime).
 
 ## How to use · quick links
 
@@ -36,7 +51,7 @@ Current interaction: hover the preview to open Inspect; click to select. [Update
 
 Install only what your task needs; all 19 skills are not mandatory. Use the [folder-copy installation guide](docs/BEGINNER.en.md#1-download-and-install), preserving each selected skill's bundled references, scripts and assets.
 
-**One-command install.** With Node.js 22.20 or later, the [skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs installs the skills you pick into your current project. Add `-g` to install them for every project.
+**One-command install (optional engineer route).** With Node.js 22.20 or later, the [skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs installs the skills you pick into your current project. Add `-g` to install them for every project.
 
 ```sh
 # List the 19 skills without installing anything
@@ -69,57 +84,6 @@ The CLI collects anonymous usage data. Set `DISABLE_TELEMETRY=1` or `DO_NOT_TRAC
 **Do not install `uiux-checks` plus every specialist by default.** Use one primary skill, then add only the checks the task actually requires.
 
 Python 3.11+ is needed for Python settings/profile helpers and the runner. Node.js (tested with Node 22) is needed only when running the rebrand coverage checker. Neither runtime is a skill or an account authorization.
-
-## Why this bundle is intentionally lean at runtime
-
-This repo is designed around a few common Agent Skill failure modes, not around making every skill bigger.
-
-OpenAI's current skill guidance emphasizes two things that matter here: the **name/description are the routing contract**, and detailed procedures should use **progressive disclosure** through `references/`, `scripts/` and `assets/` instead of flooding the initial context. See [Build skills](https://developers.openai.com/plugins/build/skills) and [Skills](https://developers.openai.com/plugins/concepts/skills).
-
-| Common pain point | What this repo does |
-|---|---|
-| A vague skill triggers on the wrong task | Every skill description now says what it is for and, where overlap is likely, what it is **not** for. |
-| Too many installed skills compete for attention | The README recommends the smallest useful install set instead of all 19 by default. Coordinator skills do not require every specialist. |
-| A giant `SKILL.md` consumes context before the work starts | Long operational detail is kept in on-demand references. The two largest skills, `figma-workflow-rebrand` and `ui-element-inspector`, use short routing/safety files plus execution runbooks. |
-| Users cannot tell a Skill from a connector, hook or account login | Skills define workflow. Connectors/tools provide live access, authentication and controlled actions. Installing this repo never logs into an account or creates a background schedule. |
-| A skill says “done” without proving what ran | Each workflow separates verified evidence, untested behavior and blocked/missing capability. The runner keeps AI steps as `NOT_RUN` until an agent actually performs them. |
-| Copying a public skill hides security assumptions | Third-party skills are not bundled. Review `SKILL.md`, scripts and requested permissions before installation; see [SECURITY.md](SECURITY.md) and [THIRD_PARTY.md](THIRD_PARTY.md). |
-
-This is also why **“more skills” is not a goal**. Add a new skill only when it has a distinct trigger, input contract or success criterion. Otherwise extend an existing specialist or reference file.
-
-### Human-readable outside, compact semantics inside
-
-Human-facing instructions and final answers stay readable. **AI-to-AI / Skill-to-Skill handoffs may use a compact semantic envelope** so the same project history and rules are not rewritten every turn.
-
-Example:
-
-```text
-intent=review
-scope=home.mobile
-constraints=no-prod,no-push
-facts=locale:zh-TW; target:save-button
-unresolved=empty-state-copy
-evidence=src/ui/save.tsx#L20-L44
-state=partial
-next=copy-review
-```
-
-The shared [compact semantic contract](optional-skill-profile/references/compact-semantic-handoff.md) uses stable fields such as `intent`, `scope`, `facts`, `constraints`, `unresolved`, `evidence`, `state` and `next`. Empty/default fields are omitted. Exact raw wording is preserved only when nuance, authority, safety, legal terms or acceptance criteria would be lost.
-
-This is meant to reduce **repeated input context and repeated formatting instructions**. It is not a promise of a fixed percentage of token savings; measure representative before/after handoffs.
-
-### Skill, project rule, hook or connector?
-
-| If you need… | Put it here |
-|---|---|
-| A repeatable workflow that should load only for matching tasks | **Skill** |
-| A rule that should apply to nearly every task in one project | The host's project-instruction file, such as **AGENTS.md / CLAUDE.md** |
-| A deterministic action that must fire on a specific host event | A host-supported **hook/automation**, not a prose-only skill |
-| Live account data, authentication or controlled external actions | An authorized **connector / MCP tool**; the Skill only explains the workflow around it |
-
-Host products differ in discovery, hooks and connector support. A portable `SKILL.md` does not mean every host provides identical runtime features.
-
-
 
 | English | 繁體中文 | Français | 日本語 |
 |---|---|---|---|
@@ -209,7 +173,7 @@ Each guide covers project types, lifecycle stages, preparation, Step 1/2/3, fini
 New to frontend or UI/UX? Follow the [beginner walkthrough](docs/BEGINNER.en.md)
 for installation, a first review, copyable prompts and common setup problems.
 
-Open the interactive settings menu from this checkout (Python 3.11+):
+Optional, engineer route: open the interactive settings menu from this checkout (Python 3.11+):
 
 ```sh
 python scripts/settings.py --workspace "YOUR_PROJECT_FULL_PATH" --language en
@@ -289,6 +253,84 @@ Source text is never interpreted as shell code. Settings do not grant permission
 to send messages, change records, stop processes or push Git. Google credentials
 stay with an authorized connector/OAuth provider. Disconnecting in these skills
 disables reads; revoke OAuth separately in the provider to remove remote access.
+
+<a id="inspector-details"></a>
+
+## UI Inspect details: who does what?
+
+**Too many wrapper divs?** UI Inspect now offers Simplified / Full DOM views and a copyable structure-review request. It folds tool rows without modifying page nodes. [Four illustrated steps](ui-element-inspector/references/dom-structure.md).
+
+**The skill does not send requests to AI automatically.** You review the context, click **Copy change request**, and paste it into the AI conversation you choose.
+
+| Step | You | AI / tool |
+|---|---|---|
+| Start | Tell your AI: “Use ui-element-inspector on this project. Reuse my running local server and its port.” | AI checks project rules and the actual URL, then proposes/sets up authorized temporary development-only inspection. The host must support the needed file/browser operations. |
+| Select | Hover to see names; click the page or DOM tree. | Tool highlights the element and current-page matches. No guessed source filenames or React state. |
+| Scope | Click numbered ticks to locate #1, #2, etc.; exclude items to keep. | “Matches” lists the current group; “To copy” shows included items only. Numbers stay tied to that group until it is rebuilt. |
+| Request | Write “Make #3 orange, keep #2.” Review, copy, paste into your AI chat. | Tool copies selectors, scope, exceptions and your words. **You choose the destination.** |
+| Implement | Ask the AI to make the reviewed change. | AI locates the actual source, edits within scope and verifies. The inspector itself does not edit your project. |
+| Finish | Close the inspector. | AI removes temporary project integration and verifies it is excluded from production. Existing servers are not killed. |
+
+**Already running localhost?** Reuse it; a different-port iframe can preview but cannot read its DOM. Ask the AI for authorized project integration. The bundled `rwd-preview.html` demonstrates the tool; it is not a universal URL inspector.
+
+**Online URL?** The current skill overlay is limited to local/file pages. The separately planned Chrome/Edge/Firefox DevTools extension will offer direct inspection after per-page approval. **That extension remains under development and is not included as a verified release.** Both approaches will be retained; this delivery prioritizes the skill.
+
+CSS variable output lists `var(--name)` reference candidates in readable matching declarations. It can miss inherited/nested/inaccessible styles and cannot prove the winning cascade. Arbitrary custom-property values, React state and network payloads are not collected.
+
+[Illustrated walkthrough](docs/VISUAL-GUIDE.md) · [Precise activation and limitations](ui-element-inspector/references/usage.md)
+
+Current interaction: hover the preview to open Inspect; click to select. [Updated RWD and hover screenshots](docs/VISUAL-GUIDE.md). Videos earlier on this page show the earlier controls.
+
+<a id="lean-runtime"></a>
+
+## Why this bundle is intentionally lean at runtime
+
+This repo is designed around a few common Agent Skill failure modes, not around making every skill bigger.
+
+OpenAI's current skill guidance emphasizes two things that matter here: the **name/description are the routing contract**, and detailed procedures should use **progressive disclosure** through `references/`, `scripts/` and `assets/` instead of flooding the initial context. See [Build skills](https://developers.openai.com/plugins/build/skills) and [Skills](https://developers.openai.com/plugins/concepts/skills).
+
+| Common pain point | What this repo does |
+|---|---|
+| A vague skill triggers on the wrong task | Every skill description now says what it is for and, where overlap is likely, what it is **not** for. |
+| Too many installed skills compete for attention | The README recommends the smallest useful install set instead of all 19 by default. Coordinator skills do not require every specialist. |
+| A giant `SKILL.md` consumes context before the work starts | Long operational detail is kept in on-demand references. The two largest skills, `figma-workflow-rebrand` and `ui-element-inspector`, use short routing/safety files plus execution runbooks. |
+| Users cannot tell a Skill from a connector, hook or account login | Skills define workflow. Connectors/tools provide live access, authentication and controlled actions. Installing this repo never logs into an account or creates a background schedule. |
+| A skill says “done” without proving what ran | Each workflow separates verified evidence, untested behavior and blocked/missing capability. The runner keeps AI steps as `NOT_RUN` until an agent actually performs them. |
+| Copying a public skill hides security assumptions | Third-party skills are not bundled. Review `SKILL.md`, scripts and requested permissions before installation; see [SECURITY.md](SECURITY.md) and [THIRD_PARTY.md](THIRD_PARTY.md). |
+
+This is also why **“more skills” is not a goal**. Add a new skill only when it has a distinct trigger, input contract or success criterion. Otherwise extend an existing specialist or reference file.
+
+### Human-readable outside, compact semantics inside
+
+Human-facing instructions and final answers stay readable. **AI-to-AI / Skill-to-Skill handoffs may use a compact semantic envelope** so the same project history and rules are not rewritten every turn.
+
+Example:
+
+```text
+intent=review
+scope=home.mobile
+constraints=no-prod,no-push
+facts=locale:zh-TW; target:save-button
+unresolved=empty-state-copy
+evidence=src/ui/save.tsx#L20-L44
+state=partial
+next=copy-review
+```
+
+The shared [compact semantic contract](optional-skill-profile/references/compact-semantic-handoff.md) uses stable fields such as `intent`, `scope`, `facts`, `constraints`, `unresolved`, `evidence`, `state` and `next`. Empty/default fields are omitted. Exact raw wording is preserved only when nuance, authority, safety, legal terms or acceptance criteria would be lost.
+
+This is meant to reduce **repeated input context and repeated formatting instructions**. It is not a promise of a fixed percentage of token savings; measure representative before/after handoffs.
+
+### Skill, project rule, hook or connector?
+
+| If you need… | Put it here |
+|---|---|
+| A repeatable workflow that should load only for matching tasks | **Skill** |
+| A rule that should apply to nearly every task in one project | The host's project-instruction file, such as **AGENTS.md / CLAUDE.md** |
+| A deterministic action that must fire on a specific host event | A host-supported **hook/automation**, not a prose-only skill |
+| Live account data, authentication or controlled external actions | An authorized **connector / MCP tool**; the Skill only explains the workflow around it |
+
+Host products differ in discovery, hooks and connector support. A portable `SKILL.md` does not mean every host provides identical runtime features.
 
 ## Verification
 

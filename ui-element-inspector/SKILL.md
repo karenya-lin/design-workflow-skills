@@ -14,9 +14,10 @@ This skill identifies what is observable in the current DOM. It does **not** dis
 - For onboarding: read [quickstart](references/quickstart.md).
 - Before activation: read [usage and limitations](references/usage.md).
 - During actual operation: read [operator runbook](references/operator-runbook.md).
+- To load it into the user's own Next.js or Vite dev server: read [framework integration](references/framework-integration.md).
 - For wrapper/DOM-structure review: read [DOM structure](references/dom-structure.md).
 - For viewport work: read [RWD presets](references/rwd-presets.md).
-- Read the sibling [optional profile](../optional-skill-profile/SKILL.md) only when reusable project settings matter.
+- If the `optional-skill-profile` skill is installed and reusable project settings matter, read its SKILL.md; otherwise use this session's settings.
 
 Do not bulk-load every reference.
 

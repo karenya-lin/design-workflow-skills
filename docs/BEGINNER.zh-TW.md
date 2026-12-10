@@ -8,6 +8,7 @@
 
 **Skill 是給 AI 的工作說明書，不是網站、UI 元件庫或自動通過的測試。**
 你需要能讀本機檔案與 skills 的 AI 工具，例如 Codex 或 Claude Code。
+只用 claude.ai 網頁或 Claude 桌面 app？改看首頁的[「你用哪一種 Claude？」](../README.zh-TW.md#你用哪一種-claude)，用上傳 ZIP 的方式安裝，不需要下面的資料夾路徑。
 這套工具協助設計比較、前端狀態檢查、無障礙與交接；實作網站時仍使用
 你的專案與已安裝的前端 skill。只安裝本套不會建立網站或連接 Google。
 
@@ -44,6 +45,19 @@ cd design-workflow-skills
 來源：[Codex](https://learn.chatgpt.com/docs/build-skills)、
 [Claude Code](https://code.claude.com/docs/en/skills)。
 
+「使用者家目錄」實際長這樣（`<你的帳號>` 換成電腦登入名稱）：
+
+| 系統 | Claude Code 個人 skills | Codex 個人 skills |
+|---|---|---|
+| Windows | `%USERPROFILE%\.claude\skills\` | `%USERPROFILE%\.agents\skills\` |
+| macOS | `~/.claude/skills/`，也就是 `/Users/<你的帳號>/.claude/skills/` | `~/.agents/skills/` |
+
+每個 skill 一個資料夾，例如 `~/.claude/skills/a11y-review/SKILL.md`。
+
+**看不到以 `.` 開頭的資料夾？**
+- Windows：在檔案總管上方網址列貼上 `%USERPROFILE%\.claude\skills` 後按 Enter。資料夾還不存在時，先在 PowerShell 執行 `mkdir "$env:USERPROFILE\.claude\skills"`。
+- macOS：在 Finder 按 `Cmd + Shift + .` 顯示隱藏檔，再按一次隱藏；或用「前往 → 前往檔案夾」（`Cmd + Shift + G`）輸入 `~/.claude/skills`。
+
 從首頁 **19 個可用 skills** 中選擇本次需要的資料夾，複製到所選目錄，
 維持同層關係，讓相互引用可讀。例如：
 
@@ -64,14 +78,16 @@ docs、根目錄 scripts 與 tests 留在原工具包，用來讀教學、開設
 同名 skill**。先比對、備份與明確決定如何移轉，也要注意個人與專案目錄的同名版本。
 安裝後重新開一個 AI 對話，要求它列出找到的名稱與來源檔案，確認不是讀到舊版。
 
-不會複製時可把以下要求交給 AI：
+不會複製時可把以下要求交給 AI。**這只在能讀寫你電腦檔案的工具有效（Claude Code、Codex）**；claude.ai 網頁和 Claude 桌面 app 的一般對話不能幫你複製本機資料夾，請改用上傳 ZIP：
 
 > 請先讀 design-workflow-skills 的 README 與 SECURITY。我使用［Codex／Claude Code］，
 > 要安裝到［此專案／個人］範圍。先列出來源、目的資料夾與同名衝突，
 > 不覆蓋任何已有檔案。得到我的確認再複製所選的 skill 資料夾。
 > 完成後檢查 SKILL.md 及相對引用可讀，告訴我怎麼在新對話觸發。
 
-## 2. 一個快捷 Script 開設定選單
+## 2. 一個快捷 Script 開設定選單（進階，可跳過）
+
+需要 Python 3.11 以上。只想用對話請 AI 檢查，可以直接跳到第 3 節。
 
 在**工具包資料夾**開啟 Terminal／終端機。Windows PowerShell：
 
@@ -131,6 +147,16 @@ port 是本機預覽服務的入口號碼，不是密碼。設定號碼不會啟
 預期產物是「範圍、檢查方法、發現的問題、證據、未驗項目」，不是一句「全部 OK」。
 設計稿缺少 hover 或 error 狀態時，AI 應列成待確認，不要假裝設計已經指定。
 
+### 沒有網站專案，只有 Figma 匯出或截圖？
+
+也可以開始。用 `ui-design-review` 和 `a11y-review`，把設計稿匯出 PNG 和實際畫面截圖（同一個尺寸）一起附上，claude.ai 也能用：
+
+> 請使用 ui-design-review 和 a11y-review。我沒有程式碼，只有兩張圖：第一張是 Figma 匯出的設計稿，第二張是實際畫面截圖，寬度都是 390px。
+> 比對間距、字級、顏色、對齊和按鈕位置，列出差異和建議。另外用我提供的色碼［文字色 / 背景色］算對比。
+> 只靠圖片無法確認的項目（鍵盤操作、螢幕報讀、互動狀態）請標成「未驗」，不要猜。
+
+預期產物是差異清單與「只看圖能確認／不能確認」的分欄。每個 skill 的 quickstart 也有「只有截圖或 Figma 時能做到哪裡」一節。
+
 ## 4. 常見建置與使用方式
 
 | 階段 | 建議技能 | 你要提供／會得到什麼 |
@@ -156,7 +182,7 @@ port 是本機預覽服務的入口號碼，不是密碼。設定號碼不會啟
 
 本工具包本身沒有 `npm run dev`。別為了用 skills 在這裡初始化 React 或安裝網站依賴。
 
-## 5. 多 skill 與 runner
+## 5. 多 skill 與 runner（進階，可跳過）
 
 完整規則見 [多 skill 合用](../optional-skill-profile/references/composition.md)。
 外部 skill 的實際設定仍由它自己管理；本選單管理的是引用名稱、順序與本套共享偏好，

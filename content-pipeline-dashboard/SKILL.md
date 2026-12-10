@@ -5,7 +5,7 @@ description: Reconcile approved content-production sources into an evidence-back
 
 # Content status / 內容產線進度
 
-Read [optional profile](../optional-skill-profile/SKILL.md) if available. Ask which
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings. Ask which
 sources and stages apply: planning inventory, drafts, media, review, upload and public
 publication. Connections are optional; do not inherit a company's account/folders.
 

@@ -5,7 +5,7 @@ description: Reconcile a day's work against selected Calendar, Jira and user-pro
 
 # Daily work reconciliation
 
-Read [optional profile](../optional-skill-profile/SKILL.md) and display preferences
+If the `optional-skill-profile` skill is installed, read its SKILL.md and display preferences
 before accessing sources. If unavailable, use session-only settings and say so.
 Offer Calendar opt-in or skip; independently ask for Gmail/Jira/session access if
 needed. Check the connector's current identity against the selected account. No
