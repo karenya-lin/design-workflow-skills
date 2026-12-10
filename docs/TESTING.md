@@ -16,7 +16,17 @@ Tests create temporary synthetic profiles/workspaces, never use your real accoun
 | Multi-skill selection | Ordered phases and deduplication, external declarations, unknown/colliding references |
 | Settings menu | Cancel, edit/save/reopen, conflicting writes, source disconnect preferences, no command execution |
 | End-to-end local flow | Scripted menu input → saved preferences/pipeline → reopen → runner skill plan |
-| Bundle | Skill discovery headers, documentation links, installed skill relative references |
+| Bundle | Skill discovery headers, documentation links, installed skill relative references, each skill folder self-contained when installed alone |
+| Helper scripts | `build_locales.py --help` writes nothing; `capture_states.mjs` help, dry-run and input validation (skipped without Node.js) |
+
+## Current status (2026-12-10)
+
+- Python suite: **60 tests, all PASS** (`python -m unittest discover -s tests -v`). This supersedes the 44 and 47 Python counts in the dated entries below.
+- Portable skill guides: **19** (`*/references/quickstart.md`, one per skill). Step images: **114** (`*/references/screenshots/step-0[1-3]-{en,zh-TW}.png`, 19 skills × 3 steps × 2 languages). These are the files `tests/test_bundle.py` checks; they were counted, not all re-reviewed visually in this update.
+- Browser suites (inspector smoke, locale/capture) were not re-run in this update; the latest recorded results are the 2026-09-15 entries below.
+- `states-preview-loop/scripts/capture_states.mjs` ran once against a local synthetic static page with project-local Playwright: 4 states × 2 widths, 8/8 screenshots and `states.html`. Not run against a real project.
+
+繁中：目前 Python 測試 60 項全數通過，取代下方舊紀錄的 44、47 項。可攜教學 19 份、步驟圖 114 張（19 個 skill × 3 步 × 2 語言），本次只計數、未全部重新目視檢查。瀏覽器套件本次未重跑，最新結果仍是下方 2026-09-15 紀錄。
 
 These tests do not call an AI service, install external skills, connect OAuth,
 send email, start a website, stop a real process or push Git. A valid skill format

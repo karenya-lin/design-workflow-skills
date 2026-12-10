@@ -1,15 +1,15 @@
 # Release status / 交付與測試狀態
 
-Updated 2026-09-23. Available instructions are not a guarantee of every AI host, account or browser working. No skill grants account access by installation.
+Updated 2026-12-10. Available instructions are not a guarantee of every AI host, account or browser working. No skill grants account access by installation.
 
-更新日期：2026-09-23。文件可使用不代表所有 AI、帳號與瀏覽器都已實測；安裝不等於授權。
+更新日期：2026-12-10。文件可使用不代表所有 AI、帳號與瀏覽器都已實測；安裝不等於授權。
 
 | Skill | Verified scope / 已驗範圍 | Still testing / 待驗範圍 |
 |---|---|---|
-| ui-element-inspector | Local synthetic Chromium workflow: hover/tree, simplified wrapper groups, structure review, external panel, RWD, matches, numbered navigation, exclusions, request/copy feedback, four languages / 本機假資料主要流程 | Real projects, other browser engines, native screenshot/paste, assistive technology / 真實專案、其他瀏覽器、原生截圖貼上、輔助科技 |
+| ui-element-inspector | Local synthetic Chromium workflow: hover/tree, simplified wrapper groups, structure review, external panel, RWD, matches, numbered navigation, exclusions, request/copy feedback, four languages / 本機假資料主要流程 | Real projects, other browser engines, native screenshot/paste, assistive technology, the dev-only Next.js/Vite integration examples (added 2026-12-10, not run in a real project) / 真實專案、其他瀏覽器、原生截圖貼上、輔助科技、Next.js／Vite 開發接線範例（2026-12-10 新增，未在真實專案實測） |
 | optional-skill-profile | Python settings save/reset, conflicts, optional prompts / 設定儲存、重設、衝突與選填 | Every AI host's repeated invocation / 各 AI 多次啟動 |
 | uiux-checks | Runner plans, stage composition and deduplication / runner 計畫、階段組合去重 | Real multi-skill end-to-end runs / 真實多 skill 全流程 |
-| states-preview-loop | Instructions, portable guide and links / 文件與可攜圖解 | Project servers and actual state sweeps / 專案 server 與完整狀態巡查 |
+| states-preview-loop | Instructions, portable guide and links; `scripts/capture_states.mjs` ran once on 2026-12-10 against a local synthetic static page (4 states × 2 widths, 8/8 screenshots and the contact sheet) / 文件與可攜圖解；`capture_states.mjs` 於 2026-12-10 對本機假資料靜態頁實跑一次（4 狀態 × 2 寬度，8/8 張截圖與對照表） | Project servers and actual state sweeps / 專案 server 與完整狀態巡查 |
 | ui-design-review | Instructions, illustrated guide and the author's UX principles checklist KUX-01 to KUX-07 (added 2026-09-15) / 文件圖解與作者 UX 準則清單 KUX-01 至 KUX-07 | Real design-to-implementation reviews / 真實設計對照 |
 | a11y-review | Instructions and illustrated guide / 文件圖解 | Assistive technology and project audits; no WCAG/PCI certification / 輔助科技與專案驗收，不提供合規認證 |
 | audit-fix-loop-no-preview | Instructions and illustrated guide / 文件圖解 | Project-specific repair and regression / 個別專案修補回歸 |
@@ -43,6 +43,6 @@ Updated 2026-09-23. Available instructions are not a guarantee of every AI host,
 
 ## Evidence / 驗證依據
 
-[Test commands and limitations](TESTING.md): 106 inspector checks, 154 language/capture checks and 47 Python tests passed on the local synthetic fixture. Includes larger icon targets and headers across four languages and six viewport sizes. Browser copy tests mock writes; the separately documented real Clipboard API write resolved, but pasting into AI was not verified. Native capture launches remain mocked. CSS variable references are candidates, not proof of the winning cascade.
+[Test commands and limitations](TESTING.md): 106 inspector checks and 154 language/capture checks passed on the local synthetic fixture (browser suites last run 2026-09-15). The Python suite has 60 tests, all passing on 2026-12-10. Includes larger icon targets and headers across four languages and six viewport sizes. Browser copy tests mock writes; the separately documented real Clipboard API write resolved, but pasting into AI was not verified. Native capture launches remain mocked. CSS variable references are candidates, not proof of the winning cascade.
 
-[測試指令與限制](TESTING.md)：106 項 Inspector、154 項語言／截圖、47 項 Python 通過，包含四語言、六種視窗尺寸的大圖示點擊範圍及標頭排版。瀏覽器套件使用假資料與模擬剪貼簿；另有真實 Clipboard API 寫入成功紀錄，但未驗貼進 AI。原生截圖測試為 mock；CSS 引用不等於最終生效樣式。
+[測試指令與限制](TESTING.md)：106 項 Inspector、154 項語言／截圖通過（瀏覽器套件最後一次執行為 2026-09-15）；Python 共 60 項，2026-12-10 全數通過。上述瀏覽器結果包含四語言、六種視窗尺寸的大圖示點擊範圍及標頭排版。瀏覽器套件使用假資料與模擬剪貼簿；另有真實 Clipboard API 寫入成功紀錄，但未驗貼進 AI。原生截圖測試為 mock；CSS 引用不等於最終生效樣式。
