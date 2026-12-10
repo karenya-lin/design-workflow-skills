@@ -87,6 +87,24 @@ Say “change settings for this run,” “use once without saving,” or “sto
 
 Task-specific nodes, comparison dimensions, standards and variant IDs are generally supplied in the current conversation, not all persisted profile fields. Save only fields supported by `optional-skill-profile` (if installed, see its `references/fields.md`); otherwise keep the choice session-scoped.
 
+## 只有截圖或 Figma 時能做到哪裡 / With only screenshots or Figma
+
+| 可以做 / Can check | 做不到，要標未驗 / Cannot check, mark untested |
+|---|---|
+| 同尺寸的設計稿與畫面截圖並排，比間距、字級、顏色、對齊與層級。 | 程式裡是否真的用了 token 或共用元件。 |
+| 依 UX 準則（KUX）看版面、正向按鈕位置、重複區塊。 | Hover、focus、點擊、載入等互動與狀態切換。 |
+| 列出設計稿缺少的狀態（hover、error、empty）。 | 沒提供的螢幕寬度，以及兩張圖比例不同時的精確像素。 |
+
+Side-by-side comparison of a design export and a screenshot at the same size: spacing, type size, color, alignment, hierarchy, KUX layout rules and missing states. Without the running app you cannot confirm token or component use in code, interactions, other widths, or exact pixels when the two images differ in scale. Label results "screenshot-only".
+
+## 名詞小抄 / Mini glossary
+
+- **token**：有名字的設計數值，例如 `color-primary`、`space-4`。 / A named design value such as a color or spacing step.
+- **viewport**：瀏覽器可視區域的寬 × 高。 / The visible browser area, width × height.
+- **component（元件）**：可重複使用的 UI 單位，例如按鈕、卡片。 / A reusable UI building block.
+- **overlay（疊圖比對）**：把設計圖半透明疊在畫面上比位置。 / Laying the design over the screenshot to compare positions.
+- **source-only review**：只讀程式碼、沒開網頁的檢查，視覺結果一律未驗。 / Reading code without running the page; visual results stay unverified.
+
 ## 結束與交接 / Finish and hand off
 
 1. 對照上方「你會拿到」確認交付，要求列出本輪版本／範圍、已做、未做與阻擋。 / Check the expected output above and request scope/revision, completed work, gaps and blockers.

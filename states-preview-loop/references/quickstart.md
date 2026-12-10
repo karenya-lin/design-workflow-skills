@@ -113,6 +113,25 @@ node <skill-folder>/scripts/capture_states.mjs --url http://127.0.0.1:4321/card.
 
 By default only loopback or `file:` URLs are accepted and requests to other origins are blocked; `--dry-run` prints the plan without writing. Screenshots prove rendering only, not interactions.
 
+## 只有截圖或 Figma 時能做到哪裡 / With only screenshots or Figma
+
+| 可以做 / Can check | 做不到，要標未驗 / Cannot check, mark untested |
+|---|---|
+| 把已有的狀態畫面排成「狀態 × 寬度」表，找出缺的格子。 | 實際元件在 loading、error 時的行為與切換。 |
+| 列出設計稿沒畫的狀態，例如空資料、錯誤、超長文字。 | 開 port、起預覽、用 `capture_states.mjs` 截圖，這些都需要能開的網址。 |
+| 比較不同寬度的設計稿是否一致。 | 沒提供的寬度與真實資料長度。 |
+
+With static frames you can build the state × width matrix and point out missing cells (empty, error, long text). Real behavior, previews, ports and the capture helper all need a running URL; static frames are not component behavior.
+
+## 名詞小抄 / Mini glossary
+
+- **state（狀態）**：同一畫面的不同情況：normal、loading、empty、error。 / The same screen in different situations.
+- **viewport**：瀏覽器可視區域的寬 × 高。 / The visible browser area, width × height.
+- **port**：本機預覽服務的入口號碼，例如 `127.0.0.1:4321` 的 4321。 / The number a local preview listens on.
+- **PID**：作業系統給執行中程式的編號，用來確認要不要停哪個程序。 / The OS ID of a running process.
+- **loopback**：只有本機連得到的位址，例如 `127.0.0.1`、`localhost`。 / An address reachable only from this computer.
+- **synthetic data（假資料）**：自己編的測試內容，不用真實客戶資料。 / Made-up test content instead of real data.
+
 ## 結束與交接 / Finish and hand off
 
 1. 對照上方「你會拿到」確認交付，要求列出本輪版本／範圍、已做、未做與阻擋。 / Check the expected output above and request scope/revision, completed work, gaps and blockers.

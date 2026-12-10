@@ -87,6 +87,24 @@ Say “change settings for this run,” “use once without saving,” or “sto
 
 Task-specific nodes, comparison dimensions, standards and variant IDs are generally supplied in the current conversation, not all persisted profile fields. Save only fields supported by `optional-skill-profile` (if installed, see its `references/fields.md`); otherwise keep the choice session-scoped.
 
+## 只有截圖或 Figma 時能做到哪裡 / With only screenshots or Figma
+
+| 可以做 / Can check | 做不到，要標未驗 / Cannot check, mark untested |
+|---|---|
+| 用 Figma 標示的色碼算文字與背景的對比。截圖的顏色可能被壓縮，只能當估計。 | 鍵盤能不能走到每個控制項、focus 順序。 |
+| 量文字大小、點擊區大小、有沒有設計 focus 樣式。 | 螢幕報讀器念出的名稱（ARIA、accessible name）與狀態播報。 |
+| 標題層級、表單是否有可見標籤與錯誤訊息。 | 放大或窄螢幕時的 reflow、動畫減量設定的實際效果。 |
+
+From design files you can compute contrast from exact color values, measure text and target sizes, and check that labels, error text, heading levels and focus styles are designed. Screenshot colors may be compressed, so treat them as estimates. Keyboard order, screen-reader output, reflow and reduced-motion behavior need the running page; mark them not tested.
+
+## 名詞小抄 / Mini glossary
+
+- **WCAG**：W3C 的網頁無障礙準則，本 skill 以 2.2 AA 為常見目標。 / W3C's web accessibility guidelines; 2.2 AA is the usual target.
+- **contrast（對比）**：文字和背景亮度差的比值。 / The luminance ratio between text and its background.
+- **focus**：鍵盤目前所在的位置；visible focus 是看得到的外框。 / Where keyboard input goes; visible focus is its on-screen indicator.
+- **ARIA**：補充給輔助科技讀的屬性，例如 `aria-label`。 / Attributes that give assistive technology extra meaning.
+- **reflow**：放大或窄螢幕時內容改排成一欄，不需要左右捲動。 / Content re-flowing at zoom or narrow widths without sideways scrolling.
+
 ## 結束與交接 / Finish and hand off
 
 1. 對照上方「你會拿到」確認交付，要求列出本輪版本／範圍、已做、未做與阻擋。 / Check the expected output above and request scope/revision, completed work, gaps and blockers.

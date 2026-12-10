@@ -89,6 +89,26 @@ Say “change settings for this run,” “use once without saving,” or “sto
 
 Task-specific nodes, comparison dimensions, standards and variant IDs are generally supplied in the current conversation, not all persisted profile fields. Save only fields supported by `optional-skill-profile` (if installed, see its `references/fields.md`); otherwise keep the choice session-scoped.
 
+## 只有截圖或 Figma 時能做到哪裡 / With only screenshots or Figma
+
+| 可以做 / Can check | 做不到，要標未驗 / Cannot check, mark untested |
+|---|---|
+| 開本 skill 的示範頁 `assets/demo.html` 練習名詞與操作。 | 指認你的畫面：工具要讀活的網頁 DOM，截圖和 Figma 沒有 DOM。 |
+| 在截圖上圈出位置，請 AI 用文字描述那是什麼。 | 產生 selector、找同類元素、確認父容器。 |
+| Figma 裡直接看圖層面板的名稱。 | 判斷實作用了哪個 CSS 變數。 |
+
+The inspector needs a live page (localhost or `file:`). A screenshot or Figma file has no DOM, so you cannot get selectors, matches or parent containers from it. You can still practice on `assets/demo.html`, circle the area on a screenshot and ask the AI to describe it, or read layer names in Figma's own layers panel.
+
+## 名詞小抄 / Mini glossary
+
+- **DOM**：瀏覽器把網頁變成的元素樹，工具就是在讀它。 / The element tree the browser builds from a page.
+- **selector**：找到某個元素的寫法，例如 `.card > button`。 / A pattern that locates an element.
+- **parent container（父容器）**：包住目前元素的外層。 / The element that wraps the selected one.
+- **port / origin**：`127.0.0.1:4321` 和 `127.0.0.1:3000` 是不同 origin（來源），瀏覽器不讓它們互讀 DOM。 / Different ports are different origins, and browsers block reading each other's DOM.
+- **iframe**：嵌在頁面裡的另一個頁面，預覽工作區用它顯示你的網頁。 / A page embedded inside another page.
+- **RWD**：響應式設計，同一頁在不同寬度重新排版。 / Responsive layout across widths.
+- **CSS variable**：`var(--color-primary)` 這類可重用的樣式值。 / A reusable style value such as `var(--color-primary)`.
+
 ## 結束與交接 / Finish and hand off
 
 1. 對照上方「你會拿到」確認交付，要求列出本輪版本／範圍、已做、未做與阻擋。 / Check the expected output above and request scope/revision, completed work, gaps and blockers.
