@@ -5,7 +5,7 @@ description: Create a local UI-state preview and compare screenshots across requ
 
 # States preview loop
 
-Before starting, read [optional profile](../optional-skill-profile/SKILL.md), load
+Before starting, if the `optional-skill-profile` skill is installed, read its SKILL.md, load
 and display saved settings. If that sibling is unavailable, explain and use only
 session-local settings. Never borrow personal/company defaults from other files.
 

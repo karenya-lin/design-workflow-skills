@@ -5,13 +5,13 @@ description: Coordinate a scoped UI quality review across responsive layout, acc
 
 # UI quality coordinator / 整體品質檢查
 
-Load [optional profile](../optional-skill-profile/SKILL.md) if available and display
+If the `optional-skill-profile` skill is installed, load it and display
 scope/settings. Select categories relevant to the request; do not turn a one-component
 fix into an unrelated whole-site audit. Reuse project acceptance criteria, but keep
 private design preferences separate from technical standards.
 
-Apply the [composition contract](../optional-skill-profile/references/composition.md)
-for multiple skills. Keep one coordinator, explicit file ownership and a shared
+For multiple skills, apply the composition contract in `optional-skill-profile/references/composition.md`
+if that skill is installed; otherwise follow the rules below. Keep one coordinator, explicit file ownership and a shared
 evidence ledger. A specialist must not re-enter this coordinator recursively.
 External skill names must be resolved and their actual instructions read first;
 pause missing/conflicting dependencies instead of silently substituting another skill.

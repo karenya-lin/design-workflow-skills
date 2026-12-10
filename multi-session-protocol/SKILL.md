@@ -5,7 +5,7 @@ description: Coordinate multiple agents sharing files or resources through expli
 
 # Shared-work coordination / 多工作階段協作
 
-Read [optional profile](../optional-skill-profile/SKILL.md) if available. Identify the
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings. Identify the
 real workspace and current owners before writing. Announce base revision, exact
 allowed paths, excluded paths, dependencies and verification responsibility.
 
@@ -22,9 +22,8 @@ authorized work. Disagreement: present alternatives and wait for a decision.
 Preserve dirty files and untracked work. No automatic stash/reset/force push or
 process termination. A proposed handoff is not an accepted handoff. On completion,
 send exact changed scope, base/result revision, test evidence and release status.
-For AI-to-AI handoff, use the sibling profile's
-[compact semantic contract](../optional-skill-profile/references/compact-semantic-handoff.md)
-when available: send intent/scope/facts/constraints/unresolved/evidence/state/next,
+For AI-to-AI handoff, if the `optional-skill-profile` skill is installed, use the compact
+semantic contract in its `references/compact-semantic-handoff.md`: send intent/scope/facts/constraints/unresolved/evidence/state/next,
 omit empty fields, and cite the revision instead of restating the whole project history.
 Receiver checks the actual diff and relevant evidence, avoiding unnecessary full QA
 repeats. Record partial/blocked/unverified states separately. Do not promise that

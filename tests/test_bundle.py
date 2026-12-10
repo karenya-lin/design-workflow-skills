@@ -90,6 +90,21 @@ class BundleTests(unittest.TestCase):
                     with self.subTest(skill=path.parent.name, link=target):
                         self.assertTrue((path.parent / target.split('#', 1)[0]).exists())
 
+    def test_each_skill_folder_is_self_contained_when_installed_alone(self):
+        for skill in ROOT.glob('*/SKILL.md'):
+            with tempfile.TemporaryDirectory() as temp:
+                copy = Path(temp) / skill.parent.name
+                shutil.copytree(skill.parent, copy,
+                                ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+                for doc in copy.rglob('*.md'):
+                    for target in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8')):
+                        if re.match(r'[a-z]+://|#', target):
+                            continue
+                        resolved = (doc.parent / target.split('#', 1)[0]).resolve()
+                        with self.subTest(skill=skill.parent.name,
+                                          file=doc.relative_to(copy).as_posix(), link=target):
+                            self.assertTrue(resolved.is_relative_to(copy.resolve()))
+                            self.assertTrue(resolved.exists())
 
 if __name__ == '__main__':
     unittest.main()

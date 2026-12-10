@@ -14,7 +14,7 @@ Capture: enter your request → Screenshot → the change brief opens directly. 
 
 [Portable step pictures / 安裝後仍可看的圖解](quickstart.md#每步畫面--step-pictures). In a full checkout also see the four-language How-to pages under `docs/` and `docs/videos/README.md`.
 
-[圖解操作 / Visual walkthrough](../../docs/VISUAL-GUIDE.md)
+圖解操作 / Visual walkthrough: see `docs/VISUAL-GUIDE.md` in the full repository (it is not part of an installed skill folder).
 
 ## English
 

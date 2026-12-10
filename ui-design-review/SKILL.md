@@ -5,7 +5,7 @@ description: Compare implemented UI with an approved design and separate visual 
 
 # UI design review / 設計還原審查
 
-Use [optional profile](../optional-skill-profile/SKILL.md) when available. Establish
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings. Establish
 the approved reference, actual implementation revision, page/state/viewport scope
 and relevant local tokens. Do not substitute an old screenshot for the current app.
 

@@ -5,7 +5,7 @@ description: Modify specific Figma layouts or tokens after inspecting design con
 
 # Figma write / Figma 寫入
 
-Read [optional profile](../optional-skill-profile/SKILL.md) if available. Read the
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings. Read the
 installed Figma tool's required instructions before tool calls; discover actual
 capabilities instead of assuming a fixed MCP identifier or stale API shape.
 
