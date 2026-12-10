@@ -63,14 +63,18 @@ Open a terminal in the toolkit checkout. Choose a free port; do not start it twi
 
 ```sh
 # Windows
-py -3 ui-element-inspector/scripts/preview_server.py --port 5173
+py -3 ui-element-inspector/scripts/preview_server.py --port 4321
 # macOS / Linux
-python3 ui-element-inspector/scripts/preview_server.py --port 5173
+python3 ui-element-inspector/scripts/preview_server.py --port 4321
 ```
 
-開啟 `http://127.0.0.1:5173/rwd-preview.html` → **UI Inspect**，圖層清單就會出現。終端機按 Ctrl+C 停止。
+開啟 `http://127.0.0.1:4321/rwd-preview.html` → **UI Inspect**，圖層清單就會出現。終端機按 Ctrl+C 停止。
 
 Open that local URL and click **UI Inspect** to open the layer list. Ctrl+C stops the server.
+
+`4321` 只是範例，與 [usage](../ui-element-inspector/references/usage.md) 和 [TESTING](TESTING.md) 一致。任何未占用的 port 都可以，以終端機印出的網址為準。範例刻意不用 `5173`，因為 Vite 專案的開發伺服器預設常用它，同時開會衝突。
+
+`4321` is only an example, matching [usage](../ui-element-inspector/references/usage.md) and [TESTING](TESTING.md). Any free port works; the URL the helper prints is authoritative. The example avoids `5173` because Vite dev servers commonly default to it, so running both would collide.
 
 自己的網站：**說明／設定 → 換成自己的本機預覽**。先確認授權、假資料與分析停送。不同 port 是不同來源，只能預覽，不能由側欄直接讀 DOM；不繞過限制。
 

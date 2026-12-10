@@ -213,9 +213,9 @@ F12 is the browser's developer toolbox: styles, network, console and performance
 
 F12 用來深入除錯 CSS、網路、Console 與效能；UI Inspect 的優勢是少打定位文字，直接將元素、同類、例外與需求整理給 AI。它不是全專案影響分析，也不能從 DOM 保證找到 React 原始碼檔名。
 
-The user may specify the port or delegate choosing an available one to the AI. The printed URL is authoritative, not a hard-coded example. The helper's port and your project's port are distinct; matching hostnames alone does not make them same-origin.
+The user may specify the port or delegate choosing an available one to the AI. The printed URL is authoritative, not a hard-coded example. Docs use 4321 as the example; it is not required. The helper's port and your project's port are distinct; matching hostnames alone does not make them same-origin.
 
-使用者可指定 port，或讓 AI 選可用值，再回報啟動網址；不固定為 5173。工具與專案可能使用不同 port，hostname 相同不代表同來源。
+使用者可指定 port，或讓 AI 選可用值，再回報啟動網址；文件範例用 4321，但不固定。工具與專案可能使用不同 port，hostname 相同不代表同來源。
 
 ## Simplified controls / 簡化操作
 
