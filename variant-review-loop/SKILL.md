@@ -5,7 +5,7 @@ description: Compare design alternatives with stable IDs, record tradeoffs and d
 
 # Variant review / 設計方案評審
 
-Read [optional profile](../optional-skill-profile/SKILL.md) first; missing helper means
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; missing helper means
 session-only settings, not a block on design discussion. Reuse project-approved tokens.
 
 Assign permanent IDs before showing variants. Never renumber or reuse retired IDs;

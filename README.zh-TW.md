@@ -2,33 +2,48 @@
 
 由 **Karenya Lin** 製作與維護 · [karenyalin.com](https://karenyalin.com) · [@karenya-lin](https://github.com/karenya-lin)。轉用條款見 [License](LICENSE)。
 
+**這是什麼：** 一組給 AI 用的設計工作說明書（skill），讓 Claude、Codex 等 AI 照固定步驟幫你做設計比對、無障礙檢查、狀態截圖與工作整理。
+
 **交付狀態：** [每個 skill 已驗證與仍在測試的範圍](docs/RELEASE-STATUS.md)。UI Inspect 本機主要流程已測，DevTools 擴充套件尚未交付。
 
-## 誰做什麼？先用配合 AI 的 Skill 版
+<a id="你用哪一種-claude"></a>
 
-**DOM 太多層？** 新增「精簡／完整 DOM」與「複製結構檢查需求」，只收合工具內的顯示，不刪網頁節點。[中英逐步圖解](ui-element-inspector/references/dom-structure.md)。
+## 你用哪一種 Claude？
 
-**目前不會自動把需求傳給 AI。** 你先檢查內容，按「複製修改需求」，再貼到自己選的 AI 對話。
+不用寫程式也能用。先找到自己用的工具，再照那一條路安裝。**Node.js 和 Python 都是選用的工程師路線**，只想請 AI 檢查設計可以不裝。
 
-| 步驟 | 你做什麼 | AI／工具做什麼 |
+### A. claude.ai 網頁版或 Claude 桌面 app（不用寫程式）
+
+1. 確認帳號方案可用 skill：官方說明列出 Free、Pro、Max、Team、Enterprise 等方案。Team／Enterprise 要由管理者在組織設定開啟。
+2. 開啟程式執行：**Settings → Capabilities** 打開「Code execution and file creation」（新版設定叫「Create and edit files」）。
+3. 在本頁按 **Code → Download ZIP**，解壓縮後，把**一個** skill 資料夾（例如 `ui-design-review`）單獨壓成 ZIP。ZIP 打開第一層就要是那個資料夾，不要再包一層。
+4. 上傳：側欄 **Plugins → Add → Upload plugin**；如果側欄還是 **Customize**，就到 **Customize → Skills → + → + Create skill → Upload a skill**，選剛剛的 ZIP。
+5. 開新對話，直接說「請用 ui-design-review 比對這兩張圖」。
+
+注意：
+- 選單名稱會改版，以官方說明為準：[Using Skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)、[打包與上傳規則](https://support.claude.com/en/articles/12512198-creating-custom-skills)。官方說明以 claude.ai 為例；桌面 app 選單若不同，請看同一份官方說明。
+- 官方說明寫 skill 的 description 上限 200 字元。本包部分 skill 的 description 比較長，上傳可能被拒；下面推薦的 3 個都在限制內。
+- claude.ai 的程式在雲端環境執行，開不到你電腦上的本機網站。需要本機網站的 skill（`ui-element-inspector`、`states-preview-loop` 的截圖工具）請改用 Claude Code。
+
+### B. Claude Code
+
+把要用的 skill 資料夾放進 `~/.claude/skills/`（所有專案）或專案內的 `.claude/skills/`（只給這個專案），每個 skill 一個資料夾。新對話裡用 `/ui-design-review` 這種斜線指令，或直接說要用哪個 skill。Windows／macOS 實際路徑與顯示隱藏資料夾的方法見[新手教學](docs/BEGINNER.zh-TW.md#1-取得與安裝)。官方說明：[Claude Code skills](https://code.claude.com/docs/en/skills)。
+
+### C. Codex
+
+放進 `~/.agents/skills/` 或專案內的 `.agents/skills/`，步驟同[新手教學](docs/BEGINNER.zh-TW.md#1-取得與安裝)。官方說明：[Codex skills](https://learn.chatgpt.com/docs/build-skills)。
+
+**選用的工程師路線：** 有 Node.js 22.20 以上可用[一行指令安裝](#最小安裝與建議搭配)；有 Python 3.11 以上可用設定選單與 runner。兩者都不是必裝。
+
+## 設計師先試這 3 個
+
+| Skill | 用在 | 直接貼給 AI |
 |---|---|---|
-| 開始 | 跟 AI 說：「用 ui-element-inspector 檢查這個專案，沿用已啟動的本機 server 和 port。」 | AI 先讀專案規則、確認網址，再協助暫時的開發接線；該 AI 環境要有必要的檔案／瀏覽器能力。 |
-| 選取 | Hover 看名稱，點畫面或 DOM 名稱選取。 | 工具標示目標和目前頁面的同類，不猜原始碼檔名或 React 內部變數。 |
-| 範圍 | 點右側刻度去第 1、2、3 個，勾選不修改的例外。 | 「同類」看完整群組，「本次」只看這次要複製修改的項目；重建群組前編號維持一致。 |
-| 需求 | 填「第 3 個改橘色，第 2 個不要動」，檢查、複製、貼給 AI。 | 工具整理位置、範圍、例外和原文；**送到哪個對話由你決定。** |
-| 修改 | 請 AI 依照剛剛的需求實作。 | AI 找真正的原始碼、依範圍修改與驗證；Inspector 本身不會改你的專案。 |
-| 結束 | 關閉指認工具。 | AI 移除暫時接線，確認正式發布不含工具；不關掉別人的 server。 |
+| `ui-design-review` | 設計稿和實際畫面長得不一樣 | 「請用 ui-design-review 比對這兩張圖：第一張是 Figma 匯出、第二張是實際畫面，寬度都是 390px。列出間距、字級、顏色、對齊的差異，只靠圖片無法確認的標成未驗。」 |
+| `a11y-review` | 想知道顏色對比、字太小、點擊區太小 | 「請用 a11y-review 檢查這張 Figma 匯出圖。文字色 #6B7280、背景 #FFFFFF，算出對比並說明是否符合 WCAG 2.2 AA；鍵盤與螢幕報讀這次無法測，請標未驗。」 |
+| `states-preview-loop` | 確認 loading、空資料、錯誤狀態都有設計 | 「請用 states-preview-loop 看我附的卡片元件畫面，列出 normal、loading、empty、error 在 390 和 1280 寬度還缺哪幾格。」 |
 
-**本機網站已跑起來？** 沿用即可。不同 port 的 iframe 只能預覽，不能讀 DOM，請 AI 協助核准的專案接線。內建 `rwd-preview.html` 是示範工作區，不是任何網址貼上就能指認。
-
-**已有線上網址？** 目前 Skill overlay 只限本機／file。另規劃的 Chrome／Edge／Firefox DevTools 擴充套件會在確認本頁範圍後直接檢查，**仍在開發，尚未作為驗證完成的版本交付。** 兩種方式都保留，這次先完成 Skill。
-
-CSS 變數區列出可讀且匹配宣告內的 `var(--名稱)` 引用候選，可能被覆蓋，或缺少繼承、巢狀和無法讀取的樣式。不是完整 CSS 優先序分析；不收集任意變數值、React state 或網路請求內容。
-
-[操作圖解](docs/VISUAL-GUIDE.md) · [詳細啟動與限制](ui-element-inspector/references/usage.md)
-
-
-目前操作：移到預覽就開啟 Inspect，點一下才選取。[新版 RWD／Hover 圖解](docs/VISUAL-GUIDE.md)。下方影片仍為較早的介面。
+只有截圖或 Figma 時能做到哪裡，每個 skill 的 quickstart 都有一節說明。工程細節（UI Inspect 的 DOM、port、iframe 與 CSS 變數，以及 runtime 精簡設計、skill／hook／connector 放哪裡）移到本頁下方：[UI Inspect 詳細說明](#inspector-details) · [為什麼 runtime 保持精簡](#lean-runtime)。
 
 ## How to use · 使用快捷索引
 
@@ -36,7 +51,7 @@ CSS 變數區列出可讀且匹配宣告內的 `var(--名稱)` 引用候選，�
 
 只裝這次工作需要的 skills，**不必全部 19 個都裝**。依[資料夾複製安裝教學](docs/BEGINNER.zh-TW.md)操作，保留所選 skill 的 references、scripts 與隨附素材。
 
-**一行指令安裝。** 有 Node.js 22.20 以上，就能用 Vercel Labs 的 [skills CLI](https://github.com/vercel-labs/skills) 把選好的 skill 裝進目前的專案。加上 `-g` 則是裝給所有專案用。
+**一行指令安裝（選用的工程師路線）。** 有 Node.js 22.20 以上，就能用 Vercel Labs 的 [skills CLI](https://github.com/vercel-labs/skills) 把選好的 skill 裝進目前的專案。加上 `-g` 則是裝給所有專案用。
 
 ```sh
 # 先列出 19 個 skill，不會安裝任何東西
@@ -69,57 +84,6 @@ npx skills add karenya-lin/design-workflow-skills --skill rtl-arabic-ui -a codex
 **不要預設把 `uiux-checks` 和所有專項 Skill 一次全裝。** 先選一個主要 Skill，再加這次工作真的需要的檢查。
 
 Python 3.11+ 在執行 Python 設定／profile helper、runner 時需要。Node.js（Node 22 已測）只在執行 rebrand 清單檢查器時需要；runtime 不是 skill，也不代表帳號授權。
-
-## 為什麼這套 Skill 刻意讓 runtime 保持精簡
-
-這個 repo 不是以「把每個 Skill 寫得越大越好」為目標，而是刻意處理幾個常見的 Agent Skill 痛點。
-
-OpenAI 目前的 Skill 指南有兩個跟這裡直接相關的重點：**name／description 是 routing contract**，而長篇操作細節應透過 `references/`、`scripts/`、`assets/` 做 **progressive disclosure**，不要一開始就把全部內容塞進 context。可參考 [Build skills](https://developers.openai.com/plugins/build/skills) 與 [Skills](https://developers.openai.com/plugins/concepts/skills)。
-
-| 常見痛點 | 這個 repo 的做法 |
-|---|---|
-| description 太泛，Skill 容易誤觸發 | 每個 Skill 的 description 都寫清楚「適合做什麼」，容易重疊的也補「不適合做什麼」。 |
-| 裝太多 Skill 後彼此搶注意力 | README 改成推薦最小安裝組合，不再預設 19 個全部裝。協調型 Skill 也不要求所有專項 Skill 一起載入。 |
-| 巨大的 `SKILL.md` 一啟用就吃掉大量 context | 長操作細節移到按需 reference。兩個原本最大的 `figma-workflow-rebrand`、`ui-element-inspector` 現在改成短版 routing／安全規則＋ execution runbook。 |
-| 使用者分不清 Skill、connector、hook、登入的差別 | Skill 定義工作方法；connector/tool 才負責即時資料、登入授權和受控操作。安裝這個 repo 不會自動登入帳號，也不會自己建立背景排程。 |
-| Skill 說「完成」但沒有證據 | 每個流程都區分 verified evidence、未驗證行為與缺少能力／受阻狀態。Runner 的 AI 步驟在真的由 agent 執行前會保持 `NOT_RUN`。 |
-| 從網路複製公開 Skill，卻看不到它背後的安全假設 | 這個 repo 不打包第三方 Skill。安裝前應讀 `SKILL.md`、scripts 與權限需求；另見 [SECURITY.md](SECURITY.md) 和 [THIRD_PARTY.md](THIRD_PARTY.md)。 |
-
-因此，**「Skill 越多越好」不是這個 repo 的目標**。只有當新流程有不同 trigger、input contract 或成功條件時，才新增 Skill；否則優先擴充既有 specialist 或 reference。
-
-### 對人白話，AI 內部用精簡語意
-
-給人看的說明與最後答案維持自然語言。**AI 對 AI／Skill 對 Skill 的交接可以改用固定語意欄位**，避免每一輪都重貼專案歷史、規章與整段 prompt。
-
-例如：
-
-```text
-intent=review
-scope=home.mobile
-constraints=no-prod,no-push
-facts=locale:zh-TW; target:save-button
-unresolved=empty-state-copy
-evidence=src/ui/save.tsx#L20-L44
-state=partial
-next=copy-review
-```
-
-共用的[精簡語意合約](optional-skill-profile/references/compact-semantic-handoff.md)使用 `intent`、`scope`、`facts`、`constraints`、`unresolved`、`evidence`、`state`、`next` 等固定欄位；空值與預設值不送。只有在語氣、授權、安全、法律或驗收條件會因壓縮而失真時，才保留必要原文。
-
-這主要省的是**重複輸入 context 與重複格式提示**，不是宣稱固定能省幾成 token；應用代表性任務做前後量測。
-
-### 到底該放 Skill、專案規則、hook 還是 connector？
-
-| 你需要的是… | 比較適合放哪裡 |
-|---|---|
-| 只有符合某類任務才載入的可重複工作流程 | **Skill** |
-| 同一專案幾乎每個任務都要遵守的規則 | 該 host 的專案指引，例如 **AGENTS.md / CLAUDE.md** |
-| 某個 host 事件發生時一定要執行的 deterministic 動作 | 該 host 支援的 **hook／automation**，不要只靠文字 Skill |
-| 帳號即時資料、登入授權、受控外部操作 | 已授權的 **connector / MCP tool**；Skill 只負責描述如何使用它完成流程 |
-
-不同 AI host 的 discovery、hook 與 connector 能力不完全一樣。`SKILL.md` 可攜，不代表每個 host 的 runtime 功能完全相同。
-
-
 
 | English | 繁體中文 | Français | 日本語 |
 |---|---|---|---|
@@ -207,7 +171,7 @@ next=copy-review
 [前端／UIUX 新手教學](docs/BEGINNER.zh-TW.md)：安裝、第一個任務、可複製提問、
 常見建置方法與疑難排解，另有 [English](docs/BEGINNER.en.md)。
 
-在工具包資料夾執行快捷設定選單（Python 3.11+，Windows）：
+選用的工程師路線（進階，可跳過）：在工具包資料夾執行快捷設定選單（Python 3.11+，Windows）：
 
 ```powershell
 py -3 scripts/settings.py --workspace "你的專案完整路徑"
@@ -260,6 +224,84 @@ cd design-workflow-skills
 
 目前版本採 **source-available：人人可免費使用、修改，也可放進自己的商業工作或產品使用；但不能把這套 Skill 本身或只是改名／薄包裝的版本拿去販售。** 授權為 MIT + Commons Clause；較早已發布的 MIT-only revision 仍保留原授權。第三方內容維持各自 upstream license。不附第三方 Nielsen skill、不附 TWG，也不提供客戶素材權利。
 Nielsen 的來源／MIT 條件及 TWG 排除理由見 [第三方聲明](THIRD_PARTY.md)。
+
+<a id="inspector-details"></a>
+
+## UI Inspect 詳細說明：誰做什麼？
+
+**DOM 太多層？** 新增「精簡／完整 DOM」與「複製結構檢查需求」，只收合工具內的顯示，不刪網頁節點。[中英逐步圖解](ui-element-inspector/references/dom-structure.md)。
+
+**目前不會自動把需求傳給 AI。** 你先檢查內容，按「複製修改需求」，再貼到自己選的 AI 對話。
+
+| 步驟 | 你做什麼 | AI／工具做什麼 |
+|---|---|---|
+| 開始 | 跟 AI 說：「用 ui-element-inspector 檢查這個專案，沿用已啟動的本機 server 和 port。」 | AI 先讀專案規則、確認網址，再協助暫時的開發接線；該 AI 環境要有必要的檔案／瀏覽器能力。 |
+| 選取 | Hover 看名稱，點畫面或 DOM 名稱選取。 | 工具標示目標和目前頁面的同類，不猜原始碼檔名或 React 內部變數。 |
+| 範圍 | 點右側刻度去第 1、2、3 個，勾選不修改的例外。 | 「同類」看完整群組，「本次」只看這次要複製修改的項目；重建群組前編號維持一致。 |
+| 需求 | 填「第 3 個改橘色，第 2 個不要動」，檢查、複製、貼給 AI。 | 工具整理位置、範圍、例外和原文；**送到哪個對話由你決定。** |
+| 修改 | 請 AI 依照剛剛的需求實作。 | AI 找真正的原始碼、依範圍修改與驗證；Inspector 本身不會改你的專案。 |
+| 結束 | 關閉指認工具。 | AI 移除暫時接線，確認正式發布不含工具；不關掉別人的 server。 |
+
+**本機網站已跑起來？** 沿用即可。不同 port 的 iframe 只能預覽，不能讀 DOM，請 AI 協助核准的專案接線。內建 `rwd-preview.html` 是示範工作區，不是任何網址貼上就能指認。
+
+**已有線上網址？** 目前 Skill overlay 只限本機／file。另規劃的 Chrome／Edge／Firefox DevTools 擴充套件會在確認本頁範圍後直接檢查，**仍在開發，尚未作為驗證完成的版本交付。** 兩種方式都保留，這次先完成 Skill。
+
+CSS 變數區列出可讀且匹配宣告內的 `var(--名稱)` 引用候選，可能被覆蓋，或缺少繼承、巢狀和無法讀取的樣式。不是完整 CSS 優先序分析；不收集任意變數值、React state 或網路請求內容。
+
+[操作圖解](docs/VISUAL-GUIDE.md) · [詳細啟動與限制](ui-element-inspector/references/usage.md)
+
+目前操作：移到預覽就開啟 Inspect，點一下才選取。[新版 RWD／Hover 圖解](docs/VISUAL-GUIDE.md)。本頁上方影片仍為較早的介面。
+
+<a id="lean-runtime"></a>
+
+## 為什麼這套 Skill 刻意讓 runtime 保持精簡
+
+這個 repo 不是以「把每個 Skill 寫得越大越好」為目標，而是刻意處理幾個常見的 Agent Skill 痛點。
+
+OpenAI 目前的 Skill 指南有兩個跟這裡直接相關的重點：**name／description 是 routing contract**，而長篇操作細節應透過 `references/`、`scripts/`、`assets/` 做 **progressive disclosure**，不要一開始就把全部內容塞進 context。可參考 [Build skills](https://developers.openai.com/plugins/build/skills) 與 [Skills](https://developers.openai.com/plugins/concepts/skills)。
+
+| 常見痛點 | 這個 repo 的做法 |
+|---|---|
+| description 太泛，Skill 容易誤觸發 | 每個 Skill 的 description 都寫清楚「適合做什麼」，容易重疊的也補「不適合做什麼」。 |
+| 裝太多 Skill 後彼此搶注意力 | README 改成推薦最小安裝組合，不再預設 19 個全部裝。協調型 Skill 也不要求所有專項 Skill 一起載入。 |
+| 巨大的 `SKILL.md` 一啟用就吃掉大量 context | 長操作細節移到按需 reference。兩個原本最大的 `figma-workflow-rebrand`、`ui-element-inspector` 現在改成短版 routing／安全規則＋ execution runbook。 |
+| 使用者分不清 Skill、connector、hook、登入的差別 | Skill 定義工作方法；connector/tool 才負責即時資料、登入授權和受控操作。安裝這個 repo 不會自動登入帳號，也不會自己建立背景排程。 |
+| Skill 說「完成」但沒有證據 | 每個流程都區分 verified evidence、未驗證行為與缺少能力／受阻狀態。Runner 的 AI 步驟在真的由 agent 執行前會保持 `NOT_RUN`。 |
+| 從網路複製公開 Skill，卻看不到它背後的安全假設 | 這個 repo 不打包第三方 Skill。安裝前應讀 `SKILL.md`、scripts 與權限需求；另見 [SECURITY.md](SECURITY.md) 和 [THIRD_PARTY.md](THIRD_PARTY.md)。 |
+
+因此，**「Skill 越多越好」不是這個 repo 的目標**。只有當新流程有不同 trigger、input contract 或成功條件時，才新增 Skill；否則優先擴充既有 specialist 或 reference。
+
+### 對人白話，AI 內部用精簡語意
+
+給人看的說明與最後答案維持自然語言。**AI 對 AI／Skill 對 Skill 的交接可以改用固定語意欄位**，避免每一輪都重貼專案歷史、規章與整段 prompt。
+
+例如：
+
+```text
+intent=review
+scope=home.mobile
+constraints=no-prod,no-push
+facts=locale:zh-TW; target:save-button
+unresolved=empty-state-copy
+evidence=src/ui/save.tsx#L20-L44
+state=partial
+next=copy-review
+```
+
+共用的[精簡語意合約](optional-skill-profile/references/compact-semantic-handoff.md)使用 `intent`、`scope`、`facts`、`constraints`、`unresolved`、`evidence`、`state`、`next` 等固定欄位；空值與預設值不送。只有在語氣、授權、安全、法律或驗收條件會因壓縮而失真時，才保留必要原文。
+
+這主要省的是**重複輸入 context 與重複格式提示**，不是宣稱固定能省幾成 token；應用代表性任務做前後量測。
+
+### 到底該放 Skill、專案規則、hook 還是 connector？
+
+| 你需要的是… | 比較適合放哪裡 |
+|---|---|
+| 只有符合某類任務才載入的可重複工作流程 | **Skill** |
+| 同一專案幾乎每個任務都要遵守的規則 | 該 host 的專案指引，例如 **AGENTS.md / CLAUDE.md** |
+| 某個 host 事件發生時一定要執行的 deterministic 動作 | 該 host 支援的 **hook／automation**，不要只靠文字 Skill |
+| 帳號即時資料、登入授權、受控外部操作 | 已授權的 **connector / MCP tool**；Skill 只負責描述如何使用它完成流程 |
+
+不同 AI host 的 discovery、hook 與 connector 能力不完全一樣。`SKILL.md` 可攜，不代表每個 host 的 runtime 功能完全相同。
 
 ## 測試
 

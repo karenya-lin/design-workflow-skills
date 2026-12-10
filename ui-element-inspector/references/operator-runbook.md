@@ -6,7 +6,7 @@ Load this file only when the inspector is being activated or operated. The paren
 
 Prefer `assets/rwd-preview.html` for the external control panel and DOM tree. Entering an approved same-origin preview activates inspection automatically. The launch button remains available for keyboard users. Hover previews names without replacing a held selection or request.
 
-Cross-origin app previews can be resized but cannot be inspected from the outer page; do not bypass that boundary. The launch button in `assets/demo.html` opens the local synthetic workspace with no external requests. For a real app, use an approved dev-only integration path or an authorized browser-tool injection.
+Cross-origin app previews can be resized but cannot be inspected from the outer page; do not bypass that boundary. The launch button in `assets/demo.html` opens the local synthetic workspace with no external requests. For a real app, use an approved dev-only integration path or an authorized browser-tool injection; see [framework integration](framework-integration.md) for a no-change console option and guarded Next.js and Vite examples.
 
 Reuse an existing preview. Starting a server requires an explicit port and process owner. The user may supply the port or delegate choosing an available one. Report the actual bound URL. On collision, choose another port only when selection was delegated. Never terminate an unrelated process to make room. Do not blindly install extensions or weaken CSP.
 

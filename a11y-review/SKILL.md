@@ -5,7 +5,7 @@ description: Review accessibility with explicit automated/manual evidence. Use f
 
 # Accessibility review / 無障礙審查
 
-Read [optional profile](../optional-skill-profile/SKILL.md) when available. This public
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings. This public
 edition contains a technical workflow, not jurisdiction-specific legal advice or
 copied legal tables. Agree on target standard, page/state sample and testing tools.
 

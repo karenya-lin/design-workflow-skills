@@ -15,7 +15,7 @@ Rebrand a complete Figma workflow into a separately editable target while preser
 - For actual multi-frame execution: read [execution runbook](references/execution-runbook.md).
 - Before Figma writes: read [Figma operations](references/figma-operations.md).
 - When tracking screen/link coverage: use [coverage manifest](references/coverage-manifest.md).
-- Read the sibling [optional profile](../optional-skill-profile/SKILL.md) only if shared preferences are relevant and available.
+- If the `optional-skill-profile` skill is installed and shared preferences are relevant, read its SKILL.md; otherwise use this session's settings.
 
 Do not bulk-load every reference. Reuse an existing preflight for the same run.
 

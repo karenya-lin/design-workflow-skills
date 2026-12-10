@@ -5,7 +5,7 @@ description: Triage source-backed defects and apply approved scoped fixes when n
 
 # Static audit and fix / 靜態稽核與修補
 
-Read [optional profile](../optional-skill-profile/SKILL.md) if available. Read project
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings. Read project
 rules and target implementation. Fix the base version and allowed files; respect
 other owners. Static mode never bypasses blocked browser access.
 

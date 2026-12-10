@@ -5,7 +5,7 @@ description: Arabic/RTL UI rules from a large Middle East retail deployment - wh
 
 # RTL Arabic UI rules / 阿拉伯文 RTL 介面規則
 
-Read [optional profile](../optional-skill-profile/SKILL.md) when available.
+If the `optional-skill-profile` skill is installed, read its SKILL.md first; otherwise use this session's settings.
 
 These rules come from a production bilingual (English / Arabic) e-commerce site run
 by a very large local Middle East retailer with its own UX team and the largest

@@ -8,7 +8,9 @@
 
 **A skill is a set of instructions for an AI agent, not a website, UI library or
 automatically passing test.** Use a compatible agent with local file access, such
-as Codex or Claude Code. This package helps review designs, frontend states,
+as Codex or Claude Code. Only using claude.ai or the Claude desktop app? See
+[Which Claude do you use?](../README.md#which-claude-do-you-use) on the home page:
+you upload a ZIP there and do not need the folder paths below. This package helps review designs, frontend states,
 accessibility and handoffs. Build your site using its existing framework and an
 available implementation skill. Installing this bundle creates no site or connection.
 
@@ -44,6 +46,19 @@ These are local discovery locations from the official documentation. Cloud sessi
 may not have access to local folders. Sources: [Codex](https://learn.chatgpt.com/docs/build-skills),
 [Claude Code](https://code.claude.com/docs/en/skills).
 
+What "home directory" means in practice (replace `<you>` with your login name):
+
+| System | Claude Code personal skills | Codex personal skills |
+|---|---|---|
+| Windows | `%USERPROFILE%\.claude\skills\` | `%USERPROFILE%\.agents\skills\` |
+| macOS | `~/.claude/skills/`, which is `/Users/<you>/.claude/skills/` | `~/.agents/skills/` |
+
+Each skill gets its own folder, for example `~/.claude/skills/a11y-review/SKILL.md`.
+
+**Can't see folders that start with a dot?**
+- Windows: paste `%USERPROFILE%\.claude\skills` into the File Explorer address bar and press Enter. If it does not exist yet, run `mkdir "$env:USERPROFILE\.claude\skills"` in PowerShell first.
+- macOS: in Finder press `Cmd + Shift + .` to show hidden items (press again to hide), or use Go → Go to Folder (`Cmd + Shift + G`) and type `~/.claude/skills`.
+
 Choose the skill folders needed for your task from the **19 available skills** and copy them into
 your chosen directory, keeping them as siblings so their relative references work:
 
@@ -66,7 +81,7 @@ on migration first, including collisions between personal and project installati
 Start a new agent conversation and ask it to list the names and actual source paths
 it found so you can distinguish this bundle from older copies.
 
-If installation feels unfamiliar, ask your agent:
+If installation feels unfamiliar, ask your agent. **This only works in tools that can read and write files on your computer (Claude Code, Codex).** A regular claude.ai or Claude desktop app chat cannot copy local folders for you; upload a ZIP there instead:
 
 > Read this bundle's README and SECURITY first. I use [Codex / Claude Code] and want
 > [project / personal] installation. List source and destination folders and all name
@@ -74,7 +89,9 @@ If installation feels unfamiliar, ask your agent:
 > skill folders, check SKILL.md and relative references, and explain how to
 > invoke them in a new conversation.
 
-## 2. One script opens the settings menu
+## 2. One script opens the settings menu (Advanced, optional)
+
+Needs Python 3.11+. If you only want to ask an AI to review things, skip to section 3.
 
 Open a terminal in the **toolkit folder**. Windows PowerShell:
 
@@ -137,6 +154,19 @@ Open your **website project** in your agent and paste:
 Expect a scope, methods, findings, evidence and untested items, not “all good”.
 If the reference lacks hover or error states, the agent should ask or list the gap.
 
+### No website project, only Figma exports or screenshots?
+
+You can still start. Use `ui-design-review` and `a11y-review` with a design PNG exported from Figma and a screenshot of the real screen at the same size. This also works in claude.ai:
+
+> Use ui-design-review and a11y-review. I have no code, only two images: the first is
+> a Figma export of the design, the second is a screenshot of the built screen, both
+> 390px wide. Compare spacing, type size, color, alignment and button placement, and
+> list differences with suggestions. Also compute contrast for my colors [text / background].
+> Mark anything images cannot prove (keyboard use, screen reader output, interactive
+> states) as untested instead of guessing.
+
+Expect a list of differences split into "confirmed from images" and "cannot confirm from images". Each skill's quickstart also has a "With only screenshots or Figma" section.
+
 ## 4. Common setup and workflows
 
 | Stage | Suggested skills | Inputs and outputs |
@@ -163,7 +193,7 @@ For an unfamiliar app, ask:
 The skills bundle itself has no `npm run dev`. Do not initialize React or install
 website dependencies here just to use the skills.
 
-## 5. Combine skills and generate a plan
+## 5. Combine skills and generate a plan (Advanced, optional)
 
 Read the [composition contract](../optional-skill-profile/references/composition.md).
 External skills own their settings. This menu manages references/order and this

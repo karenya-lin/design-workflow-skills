@@ -5,7 +5,7 @@ description: Create a local UI-state preview and compare screenshots across requ
 
 # States preview loop
 
-Before starting, read [optional profile](../optional-skill-profile/SKILL.md), load
+Before starting, if the `optional-skill-profile` skill is installed, read its SKILL.md, load
 and display saved settings. If that sibling is unavailable, explain and use only
 session-local settings. Never borrow personal/company defaults from other files.
 
@@ -41,6 +41,17 @@ If identity changes, stop and re-inspect. No platform capability means report bl
 
 Record only the preview process started this run for later cleanup. Do not claim
 server success from process launch alone: verify HTTP status and expected content.
+
+## Optional screenshot helper
+
+`scripts/capture_states.mjs` captures a state × width matrix with Playwright and writes
+`<state>-<width>.png` files plus a `states.html` contact sheet (rows = states,
+columns = widths) into one output folder. Run `node scripts/capture_states.mjs --help`
+first. It needs Playwright installed in the user's project (`npm i -D playwright`,
+then `npx playwright install chromium`); ask before installing, never install globally.
+It accepts only loopback or `file:` URLs unless `--allow-remote` is approved, blocks
+requests to other origins and has `--dry-run` to show the plan without writing.
+A missing Playwright install is a blocked capture, not a pass.
 
 ## Evidence
 

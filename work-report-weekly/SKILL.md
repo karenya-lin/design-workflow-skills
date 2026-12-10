@@ -5,7 +5,7 @@ description: Draft a weekly work report from approved evidence and optional sele
 
 # Weekly work report
 
-Read [optional profile](../optional-skill-profile/SKILL.md) and show current settings
+If the `optional-skill-profile` skill is installed, read its SKILL.md and show current settings
 before accessing sources. If unavailable, explain session-only mode. On first use,
 offer Google Calendar connection or skip; account, calendars, date window and timezone
 are chosen by this user. Calendar, Gmail, Jira and session history are separate opt-ins.
