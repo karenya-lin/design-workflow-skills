@@ -1,4 +1,5 @@
 """Build offline locale assets and the self-contained inspector prefix. No dependencies."""
+import argparse
 import json
 from pathlib import Path
 
@@ -7,7 +8,16 @@ START = '/* BEGIN GENERATED LOCALES */'
 END = '/* END GENERATED LOCALES */'
 
 
-def main():
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description='Regenerate assets/i18n.js and the generated locale block at the top of '
+                    'assets/inspector.js from assets/locales.json and scripts/locale-runtime.js. '
+                    'Running without options rewrites those two files; --help writes nothing.')
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    parse_args(argv)
     catalog = json.loads((ROOT / 'assets/locales.json').read_text(encoding='utf8'))
     if not all(isinstance(k, str) and len(v) == 3 and all(isinstance(s, str) and s for s in v)
                for k, v in catalog.items()):
